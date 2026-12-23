@@ -374,8 +374,6 @@ body.hl td[data-new],body.hl th[data-new]{outline-offset:-2px}
 
 <div id="modal"></div>
 <div id="toast"></div>
-<div id="chgbtn" data-act="panel">Changes</div>
-<div id="chgpanel"></div>
 <input type="file" id="filein" style="display:none">
 
 <script>
@@ -531,7 +529,7 @@ ACTS.forEach(a=>{HIST.push({key:'act:'+a.id,at:addDays(a.ps,-7)+'T10:00',by:ME,t
 
 /* ---------- state ---------- */
 const S={page:'project',dtab:'wbs',filter:'all',sort:null,collapsed:new Set(),sel:new Set(),drawer:null,
- salesType:'Invoice',purType:'Bill',docWbs:'all',settings:{codingRule:true},ruleMsg:null,hl:true,panel:false};
+ salesType:'Invoice',purType:'Bill',docWbs:'all',settings:{codingRule:true},ruleMsg:null,hl:false,panel:false};
 const byId=id=>WBS.find(w=>w.id===+id);
 const actById=id=>ACTS.find(a=>a.id===+id);
 const kids=id=>WBS.filter(w=>w.parent===id);
@@ -964,7 +962,7 @@ const CHG=[
 ['Timesheet – list & details','NEW','wbs_name, wbs_activity_name (columns)','To show which WBS and activity each time entry was logged against.','timesheet'],
 ['Settings › General preferences','NEW','WBS coding rule (on / off)','Org-level switch: when on, WBS codes must follow the parent / project code pattern. It cannot be turned on while existing codes break the rule.','settings'],
 ['Invoices, Estimates, Sales Orders, Credit Notes, Bills, Purchase Orders, Vendor Credits lists','NEW','WBS filter','To filter transactions by the WBS tagged on their line items.','sales']];
-function renderPanel(){const p=$('#chgpanel');p.classList.toggle('open',S.panel);if(!S.panel)return;let last='',h='';
+function renderPanel(){const p=$('#chgpanel');if(!p)return;p.classList.toggle('open',S.panel);if(!S.panel)return;let last='',h='';
  CHG.forEach((c,i)=>{if(c[0]!==last){h+=`<div class="grp">${esc(c[0])}</div>`;last=c[0]}
   h+=`<div class="it" data-act="go" data-i="${i}"><span class="tg ${c[1]==='CHANGED'?'c':c[1]==='RULE'?'r':''}">${c[1]}</span><b>${esc(c[2])}</b><small>${esc(c[3])}</small></div>`;});
  p.innerHTML=`<div class="ph"><b>What changed (${CHG.length})</b><label class="tgl"><input type="checkbox" data-act="hl-toggle" ${S.hl?'checked':''}><i></i>Highlight</label><span class="xred" data-act="panel">${XRED}</span></div><div class="pb">${h}</div>`;}
