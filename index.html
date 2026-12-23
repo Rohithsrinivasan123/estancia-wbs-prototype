@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Breakdown Structure | Estancia Tower | Zoho ERP</title>
+<style>
+:root{--nav:#181c2e;--nav-tile:#2a2f45;--nav-text:#dfe0eb;--blue:#3f86f5;--text:#2d3145;--muted:#6c718a;--border:#e4e6ee;--btn-bg:#f6f7fa;--btn-border:#dcdfe8;--red:#d32f2f;--green:#1b6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Zoho Puvi","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px;color:var(--text);background:var(--nav);overflow:hidden;-webkit-font-smoothing:antialiased}
+img{display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{cursor:pointer}
+
+/* ---------- Top bar ---------- */
+.topbar{height:41px;display:flex;align-items:center;background:var(--nav);position:relative;color:#fff}
+.brand{display:flex;align-items:center;gap:9px;padding-left:23px}
+.brand img{width:24px;height:24px}
+.brand span{font-size:18px;font-weight:500;letter-spacing:.2px}
+.search{position:absolute;left:50%;top:6px;transform:translateX(-50%) translateX(8px);width:360px;height:28px;border-radius:6px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:6px;padding:0 10px;color:#8b92b0;font-size:13.5px}
+.search img{width:12px;height:12px}
+.search img+img{width:8px;height:8px;margin-right:4px}
+.top-right{margin-left:auto;display:flex;align-items:center;height:100%}
+.trial{font-size:13px;color:#b4bde3;display:flex;gap:6px;white-space:nowrap}
+.trial a{color:#fbc02d;text-decoration:none}
+.vsep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 15px 0 16px}
+.org{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}
+.org img{width:8px;height:8px}
+.add{width:26px;height:26px;border-radius:5px;background:var(--blue);display:grid;place-items:center;margin-left:25px}
+.add img{width:14px;height:14px}
+.icon-btn{width:16px;height:16px;margin-left:19px}
+.icon-btn img{width:16px;height:16px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#d9dce6;margin:0 8px 0 18px;display:grid;place-items:center;overflow:hidden}
+
+/* ---------- Shell ---------- */
+.shell{display:flex;height:calc(100% - 41px)}
+.nav{width:74px;flex:none;padding-top:16px;display:flex;flex-direction:column;align-items:center}
+.nav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--nav-text);font-size:11.5px;line-height:13px;text-align:center;margin-bottom:22px;width:74px}
+.nav .tile{width:32px;height:30px;border-radius:7px;background:var(--nav-tile);display:grid;place-items:center;margin-bottom:3px}
+.nav .tile img{width:14px;height:14px}
+.nav a.active{color:#fff}
+.nav a.active .tile{background:var(--blue)}
+
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;background:#fff;border-radius:8px 0 0 0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.main-tabs{height:43px;flex:none;display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.main-tabs a{display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--text);text-decoration:none;position:relative;margin-right:1px}
+.main-tabs a.on{font-weight:600}
+.main-tabs a.on::after,.dtabs a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:var(--blue);border-radius:2px 2px 0 0}
+.title-row{height:66px;flex:none;display:flex;align-items:center;padding:0 16px 0 20px}
+.back{width:30px;height:27px;border:1px solid var(--btn-border);border-radius:4px;background:var(--btn-bg);display:grid;place-items:center;margin-right:6px;flex:none}
+.back img{width:14px;height:14px}
+.title-row h1{font-size:22.5px;font-weight:500;letter-spacing:.1px}
+.actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{height:32px;padding:0 10px;border:1px solid var(--btn-border);border-radius:4px;background:var(--btn-bg);display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#eef0f6}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#2f78ea}
+.btn.danger{background:#fff;color:#c62828;border-color:#efbcbc}
+.btn.danger:hover{background:#fdf0f0}
+.btn.icon{padding:0;width:35px;justify-content:center}
+.btn.icon img{width:14px;height:14px}
+.btn.sm{height:28px;padding:0 10px;font-size:12.5px}
+.btn[disabled],.btn.dis{opacity:.45;cursor:not-allowed;pointer-events:auto}
+.btn.primary img{width:12px;height:12px}
+.caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid currentColor;margin-left:2px}
+.close{width:22px;height:22px;display:grid;place-items:center;margin-left:-5px}
+.close img{width:14px;height:14px}
+.dtabs{height:44px;flex:none;display:flex;align-items:stretch;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-right:16px;overflow:hidden}
+.dtabs a{display:flex;align-items:center;padding:0 15px;font-size:13.2px;color:#4c526c;text-decoration:none;position:relative;white-space:nowrap}
+.dtabs a.on{font-weight:600;color:var(--text)}
+.dtabs a.on::after{left:15px;right:15px;bottom:0}
+.dtabs .comments{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:0}
+.dtabs .comments img{width:12px;height:12px;margin-top:2px}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.scroll{flex:1;overflow:auto;min-height:0}
+.toolbar{height:66px;flex:none;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--border);box-shadow:0 2px 4px rgba(24,28,46,.05);position:relative;z-index:6}
+.toolbar h2{font-size:18.5px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.toolbar h2 img{width:10px;height:10px;margin-top:3px}
+.toolbar .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.new{height:32px;padding:0 10px;border-radius:4px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer}
+.new img{width:12px;height:12px}
+.more{width:32px;height:32px;border:1px solid var(--btn-border);border-radius:4px;background:var(--btn-bg);display:grid;place-items:center}
+.more img{width:14px;height:14px}
+.selinfo{font-size:13px;color:var(--muted);margin-right:4px}
+
+/* empty state */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 140px}
+.empty.sm{padding:50px 0}
+.empty .ill{width:100px;height:auto;margin-bottom:31px}
+.empty.sm .ill{margin-bottom:16px}
+.empty h3{max-width:520px;font-size:16px;font-weight:600;line-height:25.5px}
+.empty p{max-width:540px;font-size:13px;line-height:20.5px;color:#4c526c;margin-top:5px}
+.empty .new{margin-top:16px;padding:0 11px;gap:7px}
+.empty .cap{font-size:14px;color:#4c526c}
+
+/* menus */
+.menu-wrap{position:relative;display:inline-block}
+.menu{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:210px;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(24,28,46,.16);z-index:40;padding:4px 0}
+.menu-wrap.open>.menu{display:block}
+.menu.rt{left:auto;right:0}
+.menu a{display:flex;justify-content:space-between;gap:16px;padding:8px 14px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--text)}
+.menu a:hover{background:#f3f5fa}
+.menu a.dis{color:#aab0c4;cursor:not-allowed}
+.menu a.sel{color:var(--blue);font-weight:600}
+.menu a.red{color:#c62828}
+.menu a small{color:var(--muted);font-size:12px}
+.menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+
+/* WBS tree table */
+.wt{min-width:1230px}
+.wt-h,.wt-r{display:grid;grid-template-columns:42px minmax(250px,1.5fr) 100px minmax(150px,1fr) minmax(190px,1.2fr) minmax(130px,.8fr) minmax(110px,.7fr) 175px;align-items:center}
+.wt-h{height:30px;position:sticky;top:0;background:#fff;z-index:4;border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;letter-spacing:.3px;color:#6c718a;text-transform:uppercase}
+.wt-h>div{padding:0 8px;white-space:nowrap;position:relative}
+.wt-r{height:42px;border-bottom:1px solid var(--border);font-size:13.5px;position:relative;cursor:pointer}
+.wt-r:hover,.wt-r.active{background:#f5f6fa}
+.wt-r>div{padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-r>.name{overflow:visible;position:relative;padding:0;height:100%;display:block}
+.wt-r>.name .t{position:absolute;top:0;bottom:0;display:flex;align-items:center;right:6px;overflow:hidden}
+.wt-r>.name .t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-r .dot{position:absolute;top:50%;margin-top:-5px;width:10px;height:10px;border:1px solid #d3d6e2;border-radius:50%;background:#fff;z-index:2}
+.wt-r .dot.hk{cursor:pointer}
+.wt-r .dot.col{background:#c8ccdb}
+.wt-r .elb{position:absolute;width:15px;border-left:1px solid #d3d6e2;border-bottom:1px solid #d3d6e2;border-bottom-left-radius:7px;z-index:1;pointer-events:none}
+.wt-r.flagged{color:#8a8fa6}
+.wt-r.flagged .t span{text-decoration:line-through}
+.wt-r .muted{color:var(--muted)}
+.chk{display:flex!important;align-items:center;justify-content:center;padding:0!important}
+input[type=checkbox]{accent-color:var(--blue);width:14px;height:14px;cursor:pointer}
+.sortic{display:inline-block;vertical-align:middle;margin-left:5px;cursor:pointer}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:3px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.b-created{background:#e6effe;color:#2354b8}
+.b-released{background:#e1f5e8;color:var(--green)}
+.b-tc{background:#ece8fd;color:#5236b8}
+.b-closed{background:#eceef3;color:#565a70}
+.b-flag{background:#fde8e8;color:#b52525}
+.b-open{background:#eceef3;color:#565a70}
+.b-ongoing{background:#fff1d6;color:#8a5a00}
+.b-done{background:#e1f5e8;color:var(--green)}
+.pri{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.pri i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.p-high i{background:#e53935}.p-medium i{background:#f5a000}.p-low i{background:#3aa66b}
+
+/* drawer */
+.drawer{position:absolute;top:43px;right:0;bottom:0;width:760px;max-width:100%;background:#fff;box-shadow:-8px 0 22px rgba(24,28,46,.14);border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:20}
+.dh{flex:none;background:#f5f6fa;padding:14px 16px 10px 15px;display:flex;align-items:flex-start;gap:10px;min-height:66px}
+.dh .ttl{flex:1;min-width:0}
+.dh h3{font-size:17px;font-weight:500;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh .sub{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh .btns{display:flex;gap:8px;align-items:center;flex:none}
+.xred{width:24px;height:24px;display:grid;place-items:center;cursor:pointer}
+.dr-tabs{flex:none;height:44px;display:flex;background:#f5f6fa;border-bottom:1px solid var(--border);padding-left:4px;overflow-x:auto;overflow-y:hidden}
+.dr-tabs a{display:flex;align-items:center;padding:0 11px;font-size:13px;color:#4c526c;white-space:nowrap;position:relative;flex:none}
+.dr-tabs a.on{font-weight:600;color:var(--text)}
+.dr-tabs a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:3px;background:var(--blue);border-radius:2px 2px 0 0}
+.db{flex:1;overflow:auto;padding:22px 24px 40px}
+.sec{margin-bottom:26px}
+.sec>h4{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+.kv .k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.2px}
+.kv .v{font-size:14.5px;margin-top:5px;word-break:break-word}
+.kv .v.dash{color:#9aa0b8}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c7{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--border);border-radius:8px;padding:13px 14px;background:#fff;position:relative}
+.card .k{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.3px}
+.card .v{font-size:21px;font-weight:600;margin-top:5px;line-height:26px}
+.card .v.sm{font-size:15px;line-height:26px}
+.card .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:12px;padding:2px 8px;border-radius:10px;background:#eceef3;color:#565a70}
+.pg{height:6px;background:#e9ecf3;border-radius:3px;overflow:hidden;margin-top:8px}
+.pg>i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.pg.g>i{background:#3aa66b}
+.pgrow{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.pgrow .pg{flex:1;margin:0;min-width:60px}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{height:32px;text-align:left;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:0 10px;border-bottom:1px solid var(--border);background:#fafbfd;white-space:nowrap}
+table.dt td{height:40px;padding:0 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+table.dt tr.click{cursor:pointer}
+table.dt tr.click:hover td{background:#f5f6fa}
+table.dt .r{text-align:right}
+table.dt tfoot td{font-weight:600;background:#fafbfd}
+.tbox{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar .sp{flex:1}
+.bar h4{font-size:14px;font-weight:600;color:var(--text);text-transform:none;letter-spacing:0}
+.sel{height:30px;border:1px solid var(--btn-border);border-radius:4px;background:#fff;padding:0 8px;font:inherit;font-size:13px}
+.tgl{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;user-select:none}
+.tgl input{display:none}
+.tgl i{width:32px;height:18px;border-radius:9px;background:#c5cadb;position:relative;transition:.15s;flex:none}
+.tgl i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+.tgl input:checked+i{background:var(--blue)}
+.tgl input:checked+i::after{left:16px}
+.seg{display:inline-flex;border:1px solid var(--btn-border);border-radius:5px;overflow:hidden}
+.seg a{padding:0 12px;height:28px;display:flex;align-items:center;font-size:12.5px;background:#fff;border-right:1px solid var(--btn-border)}
+.seg a:last-child{border-right:0}
+.seg a.on{background:var(--blue);color:#fff}
+.seg a.dis{opacity:.5;pointer-events:none}
+.banner{border-radius:6px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;line-height:19px}
+.banner.warn{background:#fff6e0;border:1px solid #f4dba0;color:#7a5200}
+.banner.err{background:#fdeeee;border:1px solid #f1c0c0;color:#a12222}
+.banner.info{background:#eaf2ff;border:1px solid #c9dcfb;color:#1f4fa8}
+.steps{display:flex;align-items:center;margin-bottom:22px}
+.step{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.step b{width:20px;height:20px;border-radius:50%;border:2px solid #cfd3e0;display:grid;place-items:center;font-size:10px;color:#fff;background:#fff}
+.step.done b{background:#3aa66b;border-color:#3aa66b}
+.step.cur b{border-color:var(--blue);background:var(--blue)}
+.step.cur{color:var(--text);font-weight:600}
+.step.done{color:var(--text)}
+.stl{flex:1;height:2px;background:#d6dae7;margin:0 7px;min-width:10px}
+.stl.done{background:#3aa66b}
+.cm{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cm .av{width:30px;height:30px;border-radius:50%;background:#dfe6f7;color:#2354b8;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.cm .bd{flex:1;min-width:0}
+.cm .hd{font-size:12.5px;color:var(--muted)}
+.cm .hd b{color:var(--text);font-weight:600;margin-right:6px}
+.cm .tx{font-size:13.5px;margin-top:3px;line-height:20px;white-space:pre-wrap}
+.cm .del{font-size:12px;color:#c62828;cursor:pointer}
+.hist{position:relative;padding-left:18px}
+.hist .hi{position:relative;padding:0 0 16px 0;font-size:13px}
+.hist .hi::before{content:"";position:absolute;left:-18px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.hist .hi::after{content:"";position:absolute;left:-14.5px;top:14px;bottom:-5px;width:1px;background:#d6dae7}
+.hist .hi:last-child::after{display:none}
+.hist .hi small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+textarea.inp{height:70px;padding:8px 10px;resize:vertical}
+.att{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.att:last-child{border-bottom:0}
+.att .fi{width:32px;height:32px;border-radius:6px;background:#eaf1ff;color:#2354b8;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.att .nm{flex:1;min-width:0}
+.att .nm b{font-weight:500;font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att .nm span{font-size:12px;color:var(--muted)}
+.lk{color:var(--blue);font-size:13px;cursor:pointer;margin-left:8px}
+.lk.red{color:#c62828}
+.lk.dis{color:#aab0c4;pointer-events:none}
+
+/* forms / modal */
+.ov{position:fixed;inset:0;background:rgba(24,28,46,.68);z-index:100;display:flex;justify-content:center;align-items:flex-start}
+.modal{width:840px;max-width:calc(100vw - 40px);background:#fff;border-radius:0 0 8px 8px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:100vh;display:flex;flex-direction:column}
+.modal.sm{width:480px}
+.mh{height:50px;flex:none;background:#f8f9fc;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 20px;font-size:18px;font-weight:500}
+.mclose{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;border:2px solid transparent}
+.mclose:focus,.mclose:hover{border-color:#3a68d8;outline:0}
+.mb{padding:22px 28px 6px;overflow:auto}
+.mf{flex:none;border-top:1px solid var(--border);padding:16px 20px;display:flex;gap:10px}
+.mf .btn{height:33px;padding:0 16px;font-size:14px}
+.fr{display:grid;grid-template-columns:228px 384px;margin-bottom:13px;align-items:start}
+.fr.w{grid-template-columns:228px 520px}
+.fr>label{padding-top:7px;font-size:14px;line-height:20px;padding-right:16px}
+.fr>label.req{color:var(--red)}
+.inp{width:100%;height:34px;border:1px solid #cfd3e0;border-radius:5px;padding:0 10px;font:inherit;font-size:14px;background:#fff;color:var(--text)}
+.inp::placeholder{color:#9aa0b8}
+.inp:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 2px rgba(63,134,245,.18)}
+.inp[readonly]{background:#f5f6fa;color:#555b75}
+select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%236c718a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:30px}
+.err{color:var(--red);font-size:12px;margin-top:4px;line-height:16px}
+.err:empty{display:none}
+.hint{color:var(--muted);font-size:12px;margin-top:4px;line-height:16px}
+.two{display:flex;gap:8px}
+.two>*{flex:1}
+.pred{border:1px solid #cfd3e0;border-radius:5px;max-height:120px;overflow:auto;padding:4px 10px}
+.pred label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;cursor:pointer}
+.combo{position:relative}
+.clist{display:none;position:absolute;top:36px;left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(24,28,46,.18);max-height:220px;overflow:auto;z-index:10}
+.combo.open .clist{display:block}
+.copt{padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.copt:hover{background:#f3f5fa}
+.copt small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.copt.none{color:var(--muted);cursor:default}
+.confirm p{padding:18px 20px 6px;font-size:14px;line-height:21px;color:#3b4058}
+
+/* settings */
+.set{display:flex;flex:1;min-height:0}
+.set aside{width:210px;border-right:1px solid var(--border);padding:16px 0;flex:none;background:#fafbfd}
+.set aside h5{font-size:11px;text-transform:uppercase;color:var(--muted);padding:6px 20px;letter-spacing:.4px}
+.set aside a{display:block;padding:8px 20px;font-size:13px;color:#4c526c}
+.set aside a.on{background:#eaf1ff;color:#2354b8;font-weight:600;border-left:3px solid var(--blue);padding-left:17px}
+.set section{flex:1;overflow:auto;padding:24px 32px}
+.set h2{font-size:20px;font-weight:600;margin-bottom:4px}
+.set .lead{color:var(--muted);font-size:13px;margin-bottom:22px}
+.prow{display:flex;gap:24px;align-items:flex-start;border:1px solid var(--border);border-radius:8px;padding:18px 20px;max-width:820px;position:relative}
+.prow h4{font-size:15px;font-weight:600}
+.prow p{font-size:13px;color:#4c526c;line-height:20px;margin-top:5px;max-width:560px}
+.prow code{background:#f0f2f8;padding:1px 6px;border-radius:3px;font-size:12.5px}
+.prow .tgl{margin-left:auto;flex:none}
+
+/* toast + changes panel */
+#toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#23283d;color:#fff;padding:10px 18px;border-radius:6px;font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toast.err{background:#b52525}
+#chgbtn{position:fixed;left:8px;bottom:12px;z-index:90;background:#f5a000;color:#fff;font-size:11px;font-weight:700;padding:8px 2px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;width:58px;text-align:center;line-height:13px}
+#chgpanel{position:fixed;left:70px;bottom:12px;top:60px;width:470px;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:95;display:none;flex-direction:column;overflow:hidden}
+#chgpanel.open{display:flex}
+#chgpanel .ph{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+#chgpanel .ph b{font-size:15px;flex:1}
+#chgpanel .pb{overflow:auto;flex:1}
+#chgpanel .grp{background:#f5f6fa;padding:8px 16px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0}
+#chgpanel .it{padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px;line-height:18px}
+#chgpanel .it:hover{background:#fff7e6}
+#chgpanel .it .tg{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;background:#f5a000;color:#fff;margin-right:6px}
+#chgpanel .it .tg.c{background:#2f78ea}
+#chgpanel .it .tg.r{background:#7b4fd1}
+#chgpanel .it small{display:block;color:var(--muted);margin-top:2px}
+body.hl [data-new]{outline:2px dashed #f5a000;outline-offset:2px;position:relative}
+body.hl [data-new]::after{content:attr(data-new);position:absolute;top:-9px;right:-3px;background:#f5a000;color:#fff;font:700 9px/1 sans-serif;padding:2px 4px;border-radius:3px;z-index:30;pointer-events:none;letter-spacing:.3px}
+body.hl [data-new="CHANGED"]{outline-color:#2f78ea}
+body.hl [data-new="CHANGED"]::after{background:#2f78ea}
+body.hl [data-new="RULE"]{outline-color:#7b4fd1}
+body.hl [data-new="RULE"]::after{background:#7b4fd1}
+body.hl td[data-new],body.hl th[data-new]{outline-offset:-2px}
+
+/* right rail */
+.rail{width:43px;flex:none;background:#fff;border-left:1px solid var(--border);position:relative}
+.rail img{width:18px;height:18px;position:absolute;left:12px}
+.rail .dots{position:absolute;top:146px;left:0;width:100%;text-align:center;color:#d4d7e3;font-size:12px;letter-spacing:2px;line-height:1}
+.rail .fab{position:absolute;left:-7px;top:115px;width:30px;height:30px}
+.fab .blob{width:100%;height:100%}
+.fab .badge{position:absolute;right:-6px;top:-7px;min-width:15px;height:15px;border-radius:8px;background:#e42527;color:#fff;font-size:9px;line-height:15px;text-align:center;font-weight:600;padding:0 3px;display:block}
+.collapse{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:#eceef5;display:grid;place-items:center}
+.collapse img{position:static;width:10px;height:10px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><img src="assets/i02.svg" alt=""><span>ERP</span></div>
+  <div class="search"><img src="assets/i03.svg" alt=""><img src="assets/i04.svg" alt=""><span>Search in Projects ( / )</span></div>
+  <div class="top-right">
+    <div class="trial">Trial expires in 13 days. <a href="#">Subscribe</a></div>
+    <div class="vsep"></div>
+    <div class="org">DVCorp India <img src="assets/i05.svg" alt=""></div>
+    <button class="add" aria-label="New"><img src="assets/i06.svg" alt=""></button>
+    <button class="icon-btn" aria-label="Notifications"><img src="assets/i07.svg" alt=""></button>
+    <button class="icon-btn" aria-label="Settings" data-act="settings" title="Settings"><img src="assets/i08.svg" alt=""></button>
+    <div class="avatar"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="4" fill="#fff"/><path d="M4 24c0-5 3.6-8 8-8s8 3 8 8z" fill="#fff"/></svg></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="nav">
+    <a href="#"><span class="tile"><img src="assets/i09.svg" alt=""></span>Home</a>
+    <a href="#"><span class="tile"><img src="assets/i10.svg" alt=""></span>Dashboard</a>
+    <a href="#"><span class="tile"><img src="assets/i11.svg" alt=""></span>Items</a>
+    <a href="#"><span class="tile"><img src="assets/i12.svg" alt=""></span>Inventory</a>
+    <a href="#"><span class="tile"><img src="assets/i13.svg" alt=""></span>Purchases</a>
+    <a href="#"><span class="tile"><img src="assets/i14.svg" alt=""></span>Sales</a>
+    <a href="#"><span class="tile"><img src="assets/i15.svg" alt=""></span>Payroll</a>
+    <a href="#" class="active"><span class="tile"><img src="assets/i16.svg" alt=""></span>Time<br>Tracking</a>
+    <a href="#"><span class="tile"><img src="assets/i17.svg" alt=""></span>Accounting</a>
+    <a href="#"><span class="tile"><img src="assets/i18.svg" alt=""></span>Reports</a>
+  </nav>
+
+  <main class="main" id="main"></main>
+
+  <aside class="rail">
+    <img src="assets/i31.svg" alt="" style="top:12px">
+    <img src="assets/i32.svg" alt="" style="top:46px">
+    <img src="assets/i33.svg" alt="" style="top:80px">
+    <div class="dots">···</div>
+    <div class="fab">
+      <svg class="blob" viewBox="0 0 30 30"><path d="M14 3c4 0 7 3 7 6l2 1-2 3 1 3-4 2 2 4-8-2-4-6c-2-3 0-8 6-11z" fill="#000"/><path d="M21 9l4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="badge">15</span>
+    </div>
+    <img src="assets/i35.svg" alt="" style="top:162px">
+    <img src="assets/i36.svg" alt="" style="top:197px">
+    <img src="assets/i37.svg" alt="" style="top:231px">
+    <button class="collapse" aria-label="Expand"><img src="assets/i38.svg" alt=""></button>
+  </aside>
+</div>
+
+<div id="modal"></div>
+<div id="toast"></div>
+<div id="chgbtn" data-act="panel">Changes</div>
+<div id="chgpanel"></div>
+<input type="file" id="filein" style="display:none">
+
+<script>
+/* =====================================================================
+   Estancia Tower – WBS prototype (all data is sample data, held in memory)
+   ===================================================================== */
+const TODAY='2026-12-23';
+const PROJECT={name:'Estancia Tower',code:'EST',customer:'Estancia Realty Pvt Ltd'};
+const USERS=['Arjun Mehta','Priya Nair','Karthik Rao','Sneha Iyer','Vikram Shah'];
+const ME='Arjun Mehta';
+const STATUS=['Created','Released','Technically Complete','Closed','Flagged for Deletion'];
+const PROFIT=['Residential Towers','Amenities & Common Areas','Commercial Podium'];
+const COST=['Civil Works','MEP Works','Finishing Works','Site Overheads'];
+const CODES=['CC-1100 · Earthwork & Foundation','CC-1110 · Excavation','CC-1120 · Piling & Raft','CC-1200 · Concrete & Formwork','CC-1210 · RCC Works','CC-1220 · Structural Steel','CC-1300 · MEP Installation','CC-1310 · Electrical','CC-1320 · Plumbing & Fire Fighting','CC-1400 · Finishes','CC-1500 · Landscaping'];
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=i=>i?i.slice(8,10)+'/'+i.slice(5,7)+'/'+i.slice(0,4):'—';
+const fmtDT=i=>fmtD(i.slice(0,10))+' '+i.slice(11,16);
+const parseD=s=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec((s||'').trim());if(!m)return null;const d=new Date(Date.UTC(+m[3],+m[2]-1,+m[1]));if(d.getUTCMonth()!==+m[2]-1)return null;return `${m[3]}-${m[2]}-${m[1]}`};
+const inr=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const hm=h=>{const m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const addDays=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const nowISO=()=>TODAY+'T'+new Date().toTimeString().slice(0,5);
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+const fsize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const mn=a=>a.length?a.reduce((x,y)=>x<y?x:y):null, mx=a=>a.length?a.reduce((x,y)=>x>y?x:y):null;
+const XRED='<svg width="14" height="14" viewBox="0 0 512 512"><path fill="#e53935" d="M318.9 243.3L457 105.2c13.7-13.7 13.7-36 0-49.7l-.5-.5c-13.7-13.7-36-13.7-49.7 0L268.7 193.1c-6.9 6.9-18.2 6.9-25.1 0L105.2 55c-13.7-13.7-36-13.7-49.7 0l-.5.5c-13.7 13.7-13.7 36 0 49.7l138.1 138.1c6.9 6.9 6.9 18.2 0 25.1L55 406.8c-13.7 13.7-13.7 36 0 49.7l.5.5c13.7 13.7 36 13.7 49.7 0l138.1-138.1c6.9-6.9 18.2-6.9 25.1 0L406.5 457c13.7 13.7 36 13.7 49.7 0l.5-.5c13.7-13.7 13.7-36 0-49.7L318.6 268.7c-6.6-7.4-6.6-18.3.3-25.4z"/></svg>';
+const SORTIC='<svg class="sortic" width="8" height="11" viewBox="0 0 8 11"><path d="M1 4l3-3 3 3M1 7l3 3 3-3" fill="none" stroke="#6c718a" stroke-width="1.4"/></svg>';
+
+/* ---------- sample data ---------- */
+const W=(id,name,code,parent,location,profit,cost,costCode,from,to,status,prev)=>({id,name,code,parent,location,profit,cost,costCode,from,to,status,prev:prev||null});
+const WBS=[
+ W(1,'Substructure & Foundation','EST-01',null,'Basement Levels B1–B2',PROFIT[0],COST[0],CODES[0],'2025-04-01','2026-09-30','Technically Complete'),
+ W(2,'Excavation & Shoring','EST-01.1',1,'Basement B1–B2 Footprint',PROFIT[0],COST[0],CODES[1],'2025-04-01','2025-07-31','Closed'),
+ W(3,'Piling & Raft Foundation','EST-01.2',1,'Tower A Foundation Zone',PROFIT[0],COST[0],CODES[2],'2025-08-01','2026-09-30','Technically Complete'),
+ W(4,'Superstructure','EST-02',null,'Tower A, Floors G–32',PROFIT[0],COST[0],CODES[3],'2025-10-01','2027-12-31','Released'),
+ W(5,'Concrete Framework','EST-02.1',4,'Tower A, Floors G–32',PROFIT[0],COST[0],CODES[4],'2025-10-01','2027-09-30','Released'),
+ W(6,'Podium Slab (Floors G–3)','EST-02.1.1',5,'Tower A, Podium Levels',PROFIT[0],COST[0],CODES[4],'2025-10-01','2026-12-31','Released'),
+ W(7,'Typical Floor Slabs (4–32)','EST-02.1.2',5,'Tower A, Floors 4–32',PROFIT[0],COST[0],CODES[4],'2027-01-01','2027-09-30','Created'),
+ W(8,'Structural Steel & Rooftop Frame','EST-02.2',4,'Tower A, Roof & Terrace',PROFIT[0],COST[0],CODES[5],'2027-06-01','2027-12-31','Created'),
+ W(9,'MEP Services','EST-03',null,'Tower A, All Floors',PROFIT[0],COST[1],CODES[6],'2026-03-01','2028-03-31','Released'),
+ W(10,'Electrical Works','EST-03.1',9,'Tower A, Electrical Rooms & Shafts',PROFIT[0],COST[1],CODES[7],'2026-03-01','2028-03-31','Released'),
+ W(11,'Plumbing & Fire Fighting','EST-03.2',9,'Tower A, Risers & Pump Room',PROFIT[0],COST[1],CODES[8],'2026-06-01','2028-03-31','Created'),
+ W(12,'Finishing & Interiors','EST-04',null,'Tower A, Floors 1–32',PROFIT[0],COST[2],CODES[9],'2027-01-01','2028-06-30','Created'),
+ W(13,'Landscaping & Podium Garden','EST-05',null,'Podium Level 3',PROFIT[1],COST[3],CODES[10],'2027-04-01','2028-06-30','Flagged for Deletion','Created')
+];
+const A=(id,wbs,name,owner,priority,pct,ps,pe,hrs,preds,rem,desc)=>({id,wbs,name,owner,priority,pct,ps,pe,hrs,preds:preds||[],rem:rem||null,desc:desc||'',as:pct>0?ps:null,ae:pct>=100?pe:null});
+const ACTS=[
+ A(1,1,'Basement structural handover & snag closure','Arjun Mehta','High',100,'2026-08-01','2026-09-30',80,[],{n:7,unit:'Days'},'Joint inspection with the client and closure of all structural snags before handover of the basement levels.'),
+ A(2,2,'Site clearing & benchmarking','Priya Nair','Medium',100,'2025-04-01','2025-04-30',120),
+ A(3,2,'Bulk excavation to B2 level','Karthik Rao','High',100,'2025-05-01','2025-06-30',400,[2]),
+ A(4,2,'Retaining wall & shoring','Karthik Rao','High',100,'2025-05-15','2025-07-31',360,[2]),
+ A(5,3,'Pile load testing','Priya Nair','High',100,'2025-08-01','2025-09-15',200),
+ A(6,3,'Pile cap & raft reinforcement','Karthik Rao','High',100,'2025-09-16','2026-01-30',640,[5]),
+ A(7,3,'Raft concrete pour (M40)','Karthik Rao','High',100,'2026-02-01','2026-02-28',160,[6]),
+ A(8,3,'Waterproofing of raft','Priya Nair','Medium',100,'2026-03-01','2026-04-30',220,[7]),
+ A(9,4,'Monthly structural quality audit','Vikram Shah','Low',60,'2025-10-01','2027-12-31',300,[],{n:3,unit:'Days'},'Recurring audit of rebar, formwork and concrete quality across all floors.'),
+ A(10,5,'Formwork system mobilisation','Priya Nair','Medium',100,'2025-10-01','2025-11-30',180),
+ A(11,5,'Core wall & shear wall construction','Karthik Rao','High',70,'2025-12-01','2027-08-31',1400,[10],{n:1,unit:'Months'}),
+ A(12,6,'Column & beam casting – Floors G–1','Karthik Rao','High',100,'2025-10-01','2026-03-31',520),
+ A(13,6,'Podium slab casting – Floors 2–3','Karthik Rao','High',80,'2026-04-01','2026-12-31',640,[12],{n:3,unit:'Days'},'Casting of podium slabs for Floors 2 and 3 in three pours.'),
+ A(14,6,'Podium slab curing & de-shuttering','Priya Nair','Medium',0,'2026-12-15','2026-12-31',80,[13],{n:2,unit:'Days'}),
+ A(15,7,'Typical floor formwork cycle – Floors 4 to 10','Priya Nair','High',0,'2027-01-01','2027-04-30',900,[],{n:1,unit:'Months'}),
+ A(16,7,'Typical floor slab casting – Floors 4 to 10','Karthik Rao','High',0,'2027-02-01','2027-05-31',700,[15]),
+ A(17,7,'Typical floor cycles – Floors 11 to 32','Karthik Rao','Medium',0,'2027-05-01','2027-09-30',2200,[16]),
+ A(18,9,'MEP coordination & clash review','Sneha Iyer','Medium',40,'2026-03-01','2027-06-30',240,[],{n:1,unit:'Months'}),
+ A(19,10,'HT/LT panel room installation','Sneha Iyer','High',55,'2026-03-01','2027-06-30',480,[],{n:7,unit:'Days'},'Installation, testing and commissioning of the HT/LT panels in the basement electrical room.'),
+ A(20,10,'Cable tray & conduit – Floors G to 10','Sneha Iyer','Medium',35,'2026-07-01','2027-03-31',600,[19]),
+ A(21,10,'Wiring & DB installation – Floors 1 to 10','Sneha Iyer','Medium',0,'2027-02-01','2027-09-30',900,[20]),
+ A(22,11,'Water tank & pump room layout approval','Sneha Iyer','Medium',0,'2026-06-01','2026-09-30',60,[],{n:5,unit:'Days'}),
+ A(23,11,'Fire-fighting riser installation','Sneha Iyer','High',0,'2027-01-01','2027-08-31',700,[22]),
+ A(24,12,'Finish specification & mock-up flat approval','Arjun Mehta','High',0,'2027-01-01','2027-03-31',120,[],{n:7,unit:'Days'}),
+ A(25,12,'Procure tiles, doors & fixtures','Vikram Shah','Medium',0,'2027-03-01','2027-09-30',160,[24]),
+ A(26,13,'Landscape design finalisation','Arjun Mehta','Low',0,'2027-04-01','2027-06-30',90)
+];
+const TIME=[];let tid=1;
+(()=>{let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const notes=['Site supervision and quality checks','Coordination with contractor team','Progress measurement and reporting','Material verification and approvals','Drawing review and RFI closure'];
+ ACTS.forEach(a=>{if(a.pct<=0)return;
+  const total=Math.round(a.hrs*a.pct/100*(0.92+rnd()*0.28)*4)/4;const n=Math.max(2,Math.min(9,Math.round(total/30)));
+  const end=a.pct>=100?a.pe:TODAY;const span=Math.max(1,(Date.parse(end)-Date.parse(a.ps))/864e5);
+  const ws=[...Array(n)].map(()=>0.7+rnd()*0.6);const sw=ws.reduce((s,x)=>s+x,0);
+  for(let i=0;i<n;i++){const date=addDays(a.ps,Math.round(span*(i+1)/(n+1)));const bill=(i+a.id)%4!==3;
+   TIME.push({id:tid++,wbs:a.wbs,act:a.id,user:USERS[(a.id+i)%5],date,hrs:Math.max(1,Math.round(total*ws[i]/sw*4)/4),bill,billed:bill&&date<'2026-10-01',notes:notes[(a.id+i)%5]});}});
+ [['2026-12-21','Weekly project review meeting',2],['2026-12-14','Client progress meeting',1.5],['2026-11-30','Site safety induction for new crew',1]].forEach((x,i)=>TIME.push({id:tid++,wbs:null,act:null,user:USERS[i],date:x[0],hrs:x[2],bill:false,billed:false,notes:x[1]}));
+})();
+const DOCS=[];let did=1;
+const D=(type,no,party,date,due,status,lines,paid=0)=>DOCS.push({id:did++,type,no,party,date,due,status,paid,lines:lines.map(l=>({wbs:l[0],desc:l[1],amt:l[2]}))});
+const CUST=PROJECT.customer;
+D('Invoice','INV-0001',CUST,'2025-05-15','2025-06-14','Paid',[[2,'Excavation – milestone 1',1850000]],1850000);
+D('Invoice','INV-0002',CUST,'2025-08-10','2025-09-09','Paid',[[2,'Excavation & shoring completion',2400000]],2400000);
+D('Invoice','INV-0003',CUST,'2025-10-20','2025-11-19','Paid',[[3,'Piling – milestone 50%',3200000]],3200000);
+D('Invoice','INV-0004',CUST,'2026-03-05','2026-04-04','Paid',[[3,'Raft foundation – casting',4500000]],4500000);
+D('Invoice','INV-0005',CUST,'2026-05-12','2026-06-11','Paid',[[3,'Waterproofing & handover',2250000],[1,'Basement handover certificate',500000]],2750000);
+D('Invoice','INV-0006',CUST,'2026-06-15','2026-07-15','Paid',[[6,'Podium columns & beams',3800000]],3800000);
+D('Invoice','INV-0007',CUST,'2026-09-10','2026-10-10','Partially Paid',[[5,'Core wall – up to Level 10',5200000]],3120000);
+D('Invoice','INV-0008',CUST,'2026-11-20','2026-12-20','Overdue',[[6,'Podium slab – Floors 2–3 progress',2800000]]);
+D('Invoice','INV-0009',CUST,'2026-12-05','2027-01-04','Sent',[[10,'HT/LT panel room – advance',1800000]]);
+D('Invoice','INV-0010',CUST,'2026-12-18','2027-01-17','Draft',[[10,'Cable tray & conduit – progress',950000]]);
+D('Estimate','QT-0001',CUST,'2026-12-10','2027-01-31','Sent',[[7,'Typical floor slabs 4–10',19500000]]);
+D('Estimate','QT-0002',CUST,'2026-11-02','2026-12-31','Accepted',[[12,'Finishing mock-up flat',1400000]]);
+D('Estimate','QT-0003',CUST,'2026-12-12','2027-01-31','Draft',[[11,'Fire-fighting riser installation',3800000]]);
+D('Estimate','QT-0004',CUST,'2026-02-20','2026-03-31','Accepted',[[9,'MEP coordination services',1200000]]);
+D('Estimate','QT-0005',CUST,'2026-08-18','2026-09-30','Accepted',[[10,'Wiring & DB – Floors 1–10',6400000]]);
+D('Sales Order','SO-0001',CUST,'2025-09-28','2027-12-31','Confirmed',[[4,'Superstructure contract',68000000]]);
+D('Sales Order','SO-0002',CUST,'2026-02-25','2028-03-31','Confirmed',[[9,'MEP package',32000000]]);
+D('Credit Note','CN-0001',CUST,'2026-04-02','2026-04-02','Closed',[[3,'Rebate on pile testing',120000]]);
+D('Bill','BILL-0001','Ironbridge Earthmovers','2025-05-20','2025-06-19','Paid',[[2,'Excavation hire charges',1240000]],1240000);
+D('Bill','BILL-0002','Deepak Piling Contractors','2025-06-30','2025-07-30','Paid',[[2,'Retaining wall shoring',1560000]],1560000);
+D('Bill','BILL-0003','Deepak Piling Contractors','2025-09-25','2025-10-25','Paid',[[3,'Pile boring & installation',2800000]],2800000);
+D('Bill','BILL-0004','Granite Ready-Mix Pvt Ltd','2025-12-18','2026-01-17','Paid',[[3,'M40 concrete for raft',2130000]],2130000);
+D('Bill','BILL-0005','Steelcraft Industries','2026-03-10','2026-04-09','Paid',[[3,'TMT bars – raft',2670000],[1,'TMT bars – basement walls',600000]],3270000);
+D('Bill','BILL-0006','SealTech Waterproofing','2026-04-22','2026-05-22','Paid',[[3,'Raft waterproofing membrane',980000]],980000);
+D('Bill','BILL-0007','Granite Ready-Mix Pvt Ltd','2026-06-05','2026-07-05','Paid',[[6,'Podium concrete supply',2450000]],2450000);
+D('Bill','BILL-0008','Steelcraft Industries','2026-08-14','2026-09-13','Paid',[[5,'TMT bars – core walls',3120000]],3120000);
+D('Bill','BILL-0009','Formwork Systems India','2026-10-28','2026-11-27','Partially Paid',[[5,'Formwork rental – core walls',1140000]],600000);
+D('Bill','BILL-0010','Granite Ready-Mix Pvt Ltd','2026-11-25','2026-12-25','Open',[[6,'Podium slab concrete',1780000]]);
+D('Bill','BILL-0011','Voltline Electricals','2026-12-02','2027-01-01','Open',[[10,'HT/LT panels',2240000]]);
+D('Bill','BILL-0012','AquaFlow Plumbing Supplies','2026-11-15','2026-12-15','Paid',[[11,'Advance for riser pipes',450000]],450000);
+D('Bill','BILL-0013','Voltline Electricals','2026-12-12','2026-12-20','Overdue',[[10,'Cable trays',390000]]);
+D('Purchase Order','PO-0001','Voltline Electricals','2026-09-12','2026-10-12','Billed',[[10,'HT/LT panels',2240000]]);
+D('Purchase Order','PO-0002','Formwork Systems India','2026-12-08','2027-01-15','Issued',[[7,'Formwork shuttering – Floors 4–10',1800000]]);
+D('Purchase Order','PO-0003','AquaFlow Plumbing Supplies','2026-12-15','2027-02-15','Draft',[[11,'Fire-fighting pipes',1200000]]);
+D('Vendor Credit','VC-0001','Steelcraft Industries','2026-04-05','2026-04-05','Closed',[[3,'Return of excess TMT bars',80000]]);
+const dTotal=d=>d.lines.reduce((s,l)=>s+l.amt,0);
+const dBal=d=>d.status==='Paid'?0:dTotal(d)-d.paid;
+const HASBAL=['Invoice','Bill'];
+const CM=[],ATT=[],HIST=[];let cid=1,aid=1;
+const addCM=(key,author,at,text)=>CM.push({id:cid++,key,author,at,text});
+const addAtt=(key,name,size,by,at,blob)=>ATT.push({id:aid++,key,name,size,by,at,blob:blob||null});
+addCM('wbs:3','Priya Nair','2026-02-03T16:20','Raft pour completed in a single 22-hour run. Cube test results are due in 7 days.');
+addCM('wbs:3','Arjun Mehta','2026-02-05T09:10','Noted. Please attach the pour log to Documents once it is available.');
+addCM('wbs:3','Karthik Rao','2026-03-02T11:45','28-day cube strength results are above M40. Waterproofing can start.');
+addCM('wbs:6','Vikram Shah','2026-12-15T14:05','Slab casting for Floors 2–3 is at 80%. Final pour planned for 28/12, weather permitting.');
+addCM('wbs:13','Arjun Mehta','2026-12-14T17:30','Landscaping scope is moving to a separate contract. Flagged for deletion pending client confirmation.');
+addCM('act:19','Sneha Iyer','2026-11-18T10:00','Panel delivery delayed by one week; cable termination rescheduled.');
+addAtt('wbs:3','Pile_Load_Test_Report.pdf',2516582,'Priya Nair','2025-09-16T10:20');
+addAtt('wbs:3','Raft_Rebar_Drawing_R3.dwg',5347737,'Karthik Rao','2025-09-20T15:05');
+addAtt('wbs:6','Podium_Slab_Pour_Plan.pdf',1887436,'Karthik Rao','2026-03-28T12:40');
+addAtt('act:13','Slab_Pour_Checklist.xlsx',184320,'Priya Nair','2026-12-10T09:15');
+WBS.forEach(w=>{const k='wbs:'+w.id;const i=w.status==='Flagged for Deletion'?STATUS.indexOf(w.prev):STATUS.indexOf(w.status);
+ const h=(at,t,by)=>HIST.push({key:k,at,by:by||ME,text:t});
+ h(addDays(w.from,-14)+'T10:00','WBS created with code '+w.code);
+ if(i>=1)h(w.from+'T09:30','Status changed from Created to Released');
+ if(i>=2)h(w.to+'T17:00','Status changed from Released to Technically Complete');
+ if(i>=3)h(addDays(w.to,10)+'T11:00','Status changed from Technically Complete to Closed');
+ if(w.status==='Flagged for Deletion')h('2026-12-14T17:35','Status changed from '+w.prev+' to Flagged for Deletion');});
+ACTS.forEach(a=>{HIST.push({key:'act:'+a.id,at:addDays(a.ps,-7)+'T10:00',by:ME,text:'Activity created'});
+ if(a.pct>0)HIST.push({key:'act:'+a.id,at:a.ps+'T09:00',by:a.owner,text:'Progress updated to '+Math.min(a.pct,100)+'%'});});
+
+/* ---------- state ---------- */
+const S={page:'project',dtab:'wbs',filter:'all',sort:null,collapsed:new Set(),sel:new Set(),drawer:null,
+ salesType:'Invoice',purType:'Bill',docWbs:'all',settings:{codingRule:true},ruleMsg:null,hl:true,panel:false};
+const byId=id=>WBS.find(w=>w.id===+id);
+const actById=id=>ACTS.find(a=>a.id===+id);
+const kids=id=>WBS.filter(w=>w.parent===id);
+const desc=id=>{const o=[];const g=i=>kids(i).forEach(k=>{o.push(k.id);g(k.id)});g(id);return o};
+const selfDesc=id=>[id,...desc(id)];
+const actsOf=id=>ACTS.filter(a=>a.wbs===id);
+const aStatus=a=>a.pct>=100?'Completed':a.pct>0?'Ongoing':'Open';
+const log=(key,text)=>HIST.push({key,at:nowISO(),by:ME,text});
+const locked=w=>w.status==='Flagged for Deletion';
+const canEdit=w=>!['Closed','Flagged for Deletion'].includes(w.status);
+const EDIT_MSG='A Closed or Flagged for Deletion WBS cannot be edited.';
+const FLAG_MSG='Activities of a WBS flagged for deletion cannot be changed.';
+const TIME_MSG='Time cannot be logged on a Closed or deletion-flagged WBS, or on a completed activity.';
+const wbsUsed=id=>DOCS.some(d=>d.lines.some(l=>l.wbs===id))||TIME.some(t=>t.wbs===id);
+function deleteBlock(w){
+ if(!['Created','Released'].includes(w.status))return 'Only a Created or Released WBS can be deleted.';
+ if(kids(w.id).length)return 'This WBS has child WBS. Remove or move them first.';
+ if(actsOf(w.id).length)return 'This WBS has activities.';
+ if(wbsUsed(w.id))return 'This WBS is used on transactions or time entries.';
+ return null;}
+const ACTIONS={
+ release:{label:'Release',from:['Created'],to:()=>'Released'},
+ tc:{label:'Technically Complete',from:['Released'],to:()=>'Technically Complete'},
+ close:{label:'Close',from:['Technically Complete'],to:()=>'Closed'},
+ revoke:{label:'Revoke',from:['Released','Technically Complete','Closed','Flagged for Deletion'],to:w=>w.status==='Flagged for Deletion'?(w.prev||'Created'):STATUS[STATUS.indexOf(w.status)-1]},
+ flag:{label:'Flag for Deletion',from:['Created','Released','Technically Complete','Closed'],to:()=>'Flagged for Deletion'}};
+function runAction(ids,k){let done=0,skip=0;const A=ACTIONS[k];
+ ids.forEach(id=>{const w=byId(id);if(!A.from.includes(w.status)){skip++;return}
+  const old=w.status,nw=A.to(w);if(k==='flag')w.prev=old;if(old==='Flagged for Deletion')w.prev=null;w.status=nw;log('wbs:'+w.id,`Status changed from ${old} to ${nw}`);done++;});
+ return {done,skip};}
+
+/* ---------- rules ---------- */
+function codeBase(parentId){return parentId?byId(parentId).code:PROJECT.code}
+function codeOk(code,parentId){const b=codeBase(parentId);return code.startsWith(b)&&/^[-./]./.test(code.slice(b.length))}
+function validateCode(raw,parentId,excludeId){
+ const c=(raw||'').replace(/\s+/g,' ').trim();
+ if(!c)return {err:'WBS code is required.'};
+ if(c.length>100)return {err:'WBS code cannot be longer than 100 characters.'};
+ if(WBS.some(w=>w.id!==excludeId&&w.code.toLowerCase()===c.toLowerCase()))return {err:'This WBS code already exists in the project. Codes must be unique.'};
+ if(S.settings.codingRule&&!codeOk(c,parentId)){const b=codeBase(parentId);return {err:`Coding rule is on: the code must start with "${b}" followed by -, . or / and one more part (e.g. ${b}-A).`}}
+ return {code:c};}
+function ruleViolations(){return WBS.filter(w=>!codeOk(w.code,w.parent))}
+function summary(id){const ids=selfDesc(id);const as=ACTS.filter(a=>ids.includes(a.wbs));
+ const n=as.length,open=as.filter(a=>aStatus(a)==='Open').length,done=as.filter(a=>aStatus(a)==='Completed').length;
+ const hrs=as.reduce((s,a)=>s+a.hrs,0);
+ const pct=n?Math.round(hrs?as.reduce((s,a)=>s+a.pct*a.hrs,0)/hrs:as.reduce((s,a)=>s+a.pct,0)/n):0;
+ return {n,open,ong:n-open-done,done,pct,ps:mn(as.map(a=>a.ps)),pe:mx(as.map(a=>a.pe)),as:mn(as.filter(a=>a.as).map(a=>a.as)),ae:n&&done===n?mx(as.map(a=>a.ae)):null};}
+function setPct(a,p){a.pct=p;if(p>0&&!a.as)a.as=TODAY;if(p<=0)a.as=null;if(p>=100)a.ae=a.ae||TODAY;else a.ae=null;}
+function finCalc(ids,from,to){let rev=0,cost=0;const rows=[];
+ DOCS.forEach(d=>{if(!['Invoice','Credit Note','Bill','Vendor Credit'].includes(d.type)||d.status==='Draft')return;
+  if(from&&d.date<from)return;if(to&&d.date>to)return;
+  const sign=(d.type==='Invoice'||d.type==='Bill')?1:-1,isRev=d.type==='Invoice'||d.type==='Credit Note';
+  d.lines.forEach(l=>{if(!ids.includes(l.wbs))return;const amt=sign*l.amt;if(isRev)rev+=amt;else cost+=amt;rows.push({d,l,amt,isRev});});});
+ return {rev,cost,profit:rev-cost,margin:rev?Math.round((rev-cost)/rev*1000)/10:null,rows};}
+const timeOf=(ids)=>TIME.filter(t=>ids.includes(t.wbs));
+const timeSum=ts=>ts.reduce((s,t)=>s+t.hrs,0);
+
+/* ---------- small renderers ---------- */
+const BC={'Created':'b-created','Released':'b-released','Technically Complete':'b-tc','Closed':'b-closed','Flagged for Deletion':'b-flag','Open':'b-open','Ongoing':'b-ongoing','Completed':'b-done',
+ 'Paid':'b-released','Accepted':'b-released','Confirmed':'b-released','Billed':'b-released','Partially Paid':'b-created','Sent':'b-created','Issued':'b-created','Overdue':'b-flag','Draft':'b-closed'};
+const badge=s=>`<span class="badge ${BC[s]||'b-created'}">${esc(s)}</span>`;
+const pri=p=>`<span class="pri p-${p.toLowerCase()}"><i></i>${p}</span>`;
+const pbar=(p,cls='')=>`<div class="pgrow"><div class="pg ${cls}"><i style="width:${Math.min(100,p)}%"></i></div><span>${p}%</span></div>`;
+const remTxt=r=>r?`${r.n} ${r.n==1?r.unit.replace(/s$/,''):r.unit} before due date`:'Not set';
+const dash=v=>v?esc(v):'<span style="color:#9aa0b8">—</span>';
+const nw=(t='NEW')=>`data-new="${t}"`;
+function emptyBlock(msg,sm=true){return `<div class="empty ${sm?'sm':''}"><img class="ill" src="assets/i26.svg" alt=""><div class="cap">${msg}</div></div>`}
+function toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),3200)}
+
+/* ---------- main renderers ---------- */
+function render(reset){const m=$('#main');const sc={};if(!reset)$$('[data-sc]',m).forEach(e=>sc[e.dataset.sc]=e.scrollTop);
+ m.innerHTML=mainHtml();$$('[data-sc]',m).forEach(e=>{if(sc[e.dataset.sc]!=null)e.scrollTop=sc[e.dataset.sc]});document.body.classList.toggle('hl',S.hl);renderPanel();}
+function mainHtml(){
+ if(S.page==='settings')return settingsHtml();
+ const tabs=`<div class="main-tabs"><a data-act="top" data-v="project" class="${S.page==='project'?'on':''}">Projects</a><a data-act="top" data-v="timesheet" class="${S.page==='timesheet'?'on':''}">Timesheet</a></div>`;
+ if(S.page==='timesheet')return tabs+`<div class="pane">${tsHtml(false)}</div>`;
+ return tabs+projectHtml()+drawerHtml();}
+const DT=[['overview','Overview'],['timesheet','Timesheet'],['inventory','Inventory'],['purchases','Purchases'],['sales','Sales'],['budget','Budget Configuration'],['wbs','Work Breakdown Structure'],['journals','Journals'],['logs','Activity Logs']];
+function projectHtml(){
+ return `<div class="title-row"><button class="back" aria-label="Back"><img src="assets/i19.svg" alt=""></button><h1>${PROJECT.name}</h1>
+ <div class="actions"><button class="btn" data-act="soon">Edit</button><button class="btn primary" data-act="log-time">Log Time</button>
+ <button class="btn" data-act="soon">New Transaction <span class="caret"></span></button><button class="btn icon" data-act="soon" aria-label="Attachments"><img src="assets/i20.svg" alt=""></button>
+ <button class="btn" data-act="soon">More <span class="caret"></span></button><button class="close" aria-label="Close" data-act="soon"><img src="assets/i21.svg" alt=""></button></div></div>
+ <div class="dtabs">${DT.map(t=>`<a data-act="dtab" data-v="${t[0]}" class="${S.dtab===t[0]?'on':''}">${t[1]}</a>`).join('')}<a class="comments"><img src="assets/i22.svg" alt="">Comments</a></div>
+ <div class="pane">${paneHtml()}</div>`;}
+function paneHtml(){
+ switch(S.dtab){case 'wbs':return wbsPane();case 'timesheet':return tsHtml(true);case 'sales':return docsPane('sales');case 'purchases':return docsPane('purchases');case 'overview':return overviewPane();
+  default:return `<div class="scroll">${emptyBlock('This tab is not part of the WBS changes.',false)}</div>`;}}
+function overviewPane(){const ids=WBS.map(w=>w.id);const f=finCalc(ids);const as=ACTS.length;
+ return `<div class="scroll"><div style="padding:24px 20px"><div class="cards"><div class="card"><div class="k">Project code</div><div class="v sm">${PROJECT.code}</div><div class="s">${PROJECT.customer}</div></div>
+ <div class="card"><div class="k">WBS entries</div><div class="v">${WBS.length}</div><div class="s">${as} activities</div></div>
+ <div class="card"><div class="k">Revenue / Cost</div><div class="v sm">${inr(f.rev)}</div><div class="s">Cost ${inr(f.cost)}</div></div>
+ <div class="card"><div class="k">Profit</div><div class="v sm">${inr(f.profit)}</div><div class="s">${f.margin==null?'—':f.margin+'% margin'}</div></div></div>
+ <div class="banner info" style="margin-top:20px">Open the <b>Work Breakdown Structure</b> tab to explore the changes. Use the orange <b>Changes</b> button (bottom-left) to jump to each item.</div></div></div>`;}
+
+/* ----- WBS list ----- */
+function visibleRows(){
+ const f=S.filter;if(f!=='all'){return WBS.filter(w=>w.status===f).sort((a,b)=>S.sort?(S.sort==='asc'?1:-1)*a.name.localeCompare(b.name):a.code.localeCompare(b.code)).map(w=>({w,d:0,up:0,flat:true}))}
+ const out=[];const idx=new Map();
+ const go=(pid,d,anc)=>{let ch=WBS.filter(w=>w.parent===pid);if(S.sort)ch=ch.slice().sort((a,b)=>(S.sort==='asc'?1:-1)*a.name.localeCompare(b.name));
+  ch.forEach(w=>{const hid=w.status==='Flagged for Deletion';
+   if(hid){go(w.id,d,anc);return}
+   const pi=anc;idx.set(w.id,out.length);out.push({w,d,up:pi==null?0:out.length-pi});
+   if(!S.collapsed.has(w.id))go(w.id,d+1,out.length-1);});};
+ go(null,0,null);return out;}
+function wbsPane(){
+ const rows=visibleRows();const n=S.sel.size;
+ const cnt=s=>WBS.filter(w=>w.status===s).length;
+ const title=S.filter==='all'?'All WBS':S.filter+' WBS';
+ const filt=`<div class="menu-wrap"><h2 data-act="menu" ${nw()}>${title} <img src="assets/i23.svg" alt=""></h2><div class="menu">
+  <a data-act="filter" data-v="all" class="${S.filter==='all'?'sel':''}">All WBS <small>hides flagged</small></a><hr>
+  ${STATUS.map(s=>`<a data-act="filter" data-v="${s}" class="${S.filter===s?'sel':''}">${s} <small>${cnt(s)}</small></a>`).join('')}</div></div>`;
+ const bulk=`<span class="selinfo">${n} selected</span><div class="menu-wrap"><button class="btn primary" data-act="menu" ${nw()}>Status Actions <span class="caret"></span></button><div class="menu rt">
+  ${Object.entries(ACTIONS).map(([k,a])=>{const ok=[...S.sel].filter(id=>a.from.includes(byId(id).status)).length;return `<a data-act="bulk" data-k="${k}" class="${ok?'':'dis'}${k==='flag'?' red':''}">${a.label} <small>${ok} of ${n}</small></a>`}).join('')}</div></div>
+  <button class="btn" data-act="clear-sel">Clear</button>`;
+ const std=`<a class="new" data-act="new-wbs"><img src="assets/i24.svg" alt="" style="width:14px;height:14px">New</a><div class="menu-wrap"><button class="more" data-act="menu"><img src="assets/i25.svg" alt=""></button><div class="menu rt"><a data-act="expand" data-v="1">Expand all</a><a data-act="expand" data-v="0">Collapse all</a></div></div>`;
+ const tb=`<div class="toolbar">${filt}<div class="right">${n?bulk:std}</div></div>`;
+ if(!WBS.length)return tb+`<div class="empty"><img class="ill" src="assets/i26.svg" alt=""><h3>Start creating Work Breakdown Structure entries to organize your project structure.</h3><p>Use Work Breakdown Structure to hierarchically decompose your project scope into manageable sections.</p><a class="new" data-act="new-wbs"><img src="assets/i27.svg" alt="">New Work Breakdown Structure</a></div>`;
+ const all=rows.length&&rows.every(r=>S.sel.has(r.w.id));
+ const head=`<div class="wt-h"><div class="chk"><input type="checkbox" data-act="chk-all" ${all?'checked':''}></div><div data-act="sort" style="cursor:pointer">WBS Name ${SORTIC}</div><div>WBS Code</div><div>Parent WBS</div><div ${nw()}>Location</div><div>Profit Center</div><div>Cost Center</div><div ${nw('CHANGED')}>Status</div></div>`;
+ const body=rows.map(({w,d,up,flat},i)=>{const hk=!flat&&kids(w.id).length>0;const par=w.parent?byId(w.parent).name:'';
+  const elb=d>0&&!flat?`<span class="elb" style="left:${20*d-9}px;height:${up*42-5}px;top:calc(50% - ${up*42-5}px)"></span>`:'';
+  const dot=`<span class="dot ${hk?'hk':''} ${S.collapsed.has(w.id)?'col':''}" style="left:${6+20*(flat?0:d)}px" ${hk?`data-act="toggle" data-id="${w.id}" title="Expand / collapse"`:''}></span>`;
+  return `<div class="wt-r ${locked(w)?'flagged':''} ${S.drawer&&S.drawer.id===w.id?'active':''}" data-act="open-wbs" data-id="${w.id}">
+   <div class="chk"><input type="checkbox" data-act="chk" data-id="${w.id}" ${S.sel.has(w.id)?'checked':''}></div>
+   <div class="name">${elb}${dot}<div class="t" style="left:${27+20*(flat?0:d)}px"><span>${esc(w.name)}</span></div></div>
+   <div>${esc(w.code)}</div><div>${esc(par)}</div><div class="muted" title="${esc(w.location)}">${esc(w.location)}</div><div class="muted">${esc(w.profit)}</div><div class="muted">${esc(w.cost)}</div><div>${badge(w.status)}</div></div>`}).join('');
+ return tb+`<div class="scroll" data-sc="scroll"><div class="wt">${head}${body||''}</div>${rows.length?'':emptyBlock('No WBS found for this status.',false)}</div>`;}
+
+/* ----- drawer ----- */
+const DRT=[['overview','Overview'],['details','Details'],['activities','Activities'],['transactions','Transactions'],['time','Time Entries'],['financials','Financials'],['docs','Documents'],['ch','Comments & History']];
+function drawerHtml(){const d=S.drawer;if(!d)return '';const w=byId(d.id);if(!w){S.drawer=null;return ''}
+ if(d.act)return actDrawer(w,d);
+ const btn=(k,cls='')=>{const A=ACTIONS[k];return A.from.includes(w.status)?`<button class="btn ${cls}" data-act="wbs-action" data-k="${k}">${A.label}</button>`:''};
+ const prim=w.status==='Created'?btn('release','primary'):w.status==='Released'?btn('tc','primary'):w.status==='Technically Complete'?btn('close','primary'):'';
+ const del=deleteBlock(w);const ed=canEdit(w);
+ const head=`<div class="dh"><div class="ttl"><h3>${esc(w.name)}</h3><div class="sub">${esc(w.code)}</div></div><div class="btns" ${nw()}>${prim}${btn('revoke')}${btn('flag','danger')}
+  <button class="btn" data-act="edit-wbs" ${ed?'':`disabled title="${EDIT_MSG}"`} ${nw('RULE')}>Edit</button>
+  <div class="menu-wrap"><button class="btn icon" data-act="menu" aria-label="More"><img src="assets/i25.svg" alt=""></button><div class="menu rt"><a data-act="del-wbs" class="${del?'dis':'red'}" title="${esc(del||'')}">Delete WBS ${del?'<small>unavailable</small>':''}</a>${del?`<a class="dis" style="white-space:normal;max-width:240px;font-size:12px;color:#8a8fa6">${esc(del)}</a>`:''}</div></div></div>
+  <span class="xred" data-act="close-drawer">${XRED}</span></div>`;
+ const tabs=`<div class="dr-tabs">${DRT.map(t=>`<a data-act="dr-tab" data-v="${t[0]}" class="${d.tab===t[0]?'on':''}" ${t[0]==='transactions'||t[0]==='time'||t[0]==='financials'||t[0]==='ch'?nw():''}>${t[1]}</a>`).join('')}</div>`;
+ return `<div class="drawer">${head}${tabs}<div class="db" data-sc="drawer">${drawerTab(w,d)}</div></div>`;}
+function drawerTab(w,d){switch(d.tab){
+ case 'overview':return tabOverview(w);case 'details':return tabDetails(w);case 'activities':return tabActs(w);case 'transactions':return tabTx(w,d);
+ case 'time':return tabTime(w,d);case 'financials':return tabFin(w,d);case 'docs':return attPanel('wbs:'+w.id,false);case 'ch':return chPanel('wbs:'+w.id,false);}return ''}
+function stepper(w){const i=locked(w)?STATUS.indexOf(w.prev||'Created'):STATUS.indexOf(w.status);const L=STATUS.slice(0,4);
+ return `<div class="steps" ${nw('CHANGED')}>${L.map((s,x)=>`${x?`<div class="stl ${x<=i?'done':''}"></div>`:''}<div class="step ${x<i?'done':x===i?'cur':''}"><b>${x<i?'✓':''}</b>${s}</div>`).join('')}</div>`}
+function tabOverview(w){const s=summary(w.id);const ch=kids(w.id);
+ return `${locked(w)?`<div class="banner err"><b>Flagged for Deletion.</b>&nbsp;Previous status: ${esc(w.prev||'Created')}. This WBS is hidden from "All WBS", cannot be edited and its activities are locked. Use Revoke to restore it.</div>`:''}
+ ${stepper(w)}
+ <div class="sec" ${nw()}><h4>Summary <span style="text-transform:none;font-weight:400;letter-spacing:0">(includes child WBS)</span></h4><div class="cards">
+  <div class="card"><div class="k">Activities</div><div class="v">${s.n}</div><div class="chips"><span class="chip">${s.open} open</span><span class="chip" style="background:#fff1d6;color:#8a5a00">${s.ong} ongoing</span><span class="chip" style="background:#e1f5e8;color:#1b6b3a">${s.done} completed</span></div></div>
+  <div class="card"><div class="k">Overall % complete</div><div class="v">${s.pct}%</div><div class="pg ${s.pct>=100?'g':''}"><i style="width:${s.pct}%"></i></div></div>
+  <div class="card"><div class="k">Planned</div><div class="v sm">${fmtD(s.ps)}</div><div class="s">to ${fmtD(s.pe)}</div></div>
+  <div class="card"><div class="k">Actual</div><div class="v sm">${fmtD(s.as)}</div><div class="s">${s.ae?'to '+fmtD(s.ae):s.as?'in progress':'not started'}</div></div></div></div>
+ <div class="sec" ${nw()}><h4>Child WBS (${ch.length})</h4>${ch.length?`<div class="tbox"><table class="dt"><thead><tr><th>WBS</th><th>Code</th><th>Status</th><th style="width:150px">% Complete</th></tr></thead><tbody>
+  ${ch.map(c=>{const cs=summary(c.id);return `<tr class="click" data-act="open-wbs" data-id="${c.id}"><td>${esc(c.name)}</td><td>${esc(c.code)}</td><td>${badge(c.status)}</td><td>${pbar(cs.pct,cs.pct>=100?'g':'')}</td></tr>`}).join('')}</tbody></table></div>`:emptyBlock('This WBS has no child WBS.')}</div>`;}
+function tabDetails(w){const p=w.parent?byId(w.parent):null;
+ const f=(k,v,att='')=>`<div ${att}><div class="k">${k}</div><div class="v ${v?'':'dash'}">${v?esc(v):'—'}</div></div>`;
+ return `<div class="kv">${f('Work Breakdown Structure Code',w.code)}${f('Status',w.status)}${f('Project',PROJECT.name+' ('+PROJECT.code+')')}${f('Parent Work Breakdown Structure',p&&p.name)}
+ ${f('Location',w.location,nw())}${f('Profit Center',w.profit)}${f('Cost Center',w.cost)}${f('Cost Code',w.costCode)}${f('Valid From Date',w.from&&fmtD(w.from))}${f('Valid To Date',w.to&&fmtD(w.to))}</div>
+ <div class="hint" style="margin-top:22px">${canEdit(w)?'':`<b>${EDIT_MSG}</b>`}</div>`;}
+function actRow(a){return `<tr class="click" data-act="open-act" data-id="${a.id}"><td>${esc(a.name)}</td><td>${pri(a.priority)}</td><td>${badge(aStatus(a))}</td><td style="width:150px">${pbar(a.pct,a.pct>=100?'g':'')}</td><td>${a.rem?remTxt(a.rem).replace(' before due date',''):'—'}</td><td>${fmtD(a.pe)}</td></tr>`}
+function tabActs(w){const as=actsOf(w.id);const lk=locked(w);
+ return `<div class="bar"><h4>Activities</h4><span class="sp"></span><button class="btn primary" data-act="add-act" ${lk?`disabled title="${FLAG_MSG}"`:''}><img src="assets/i24.svg" alt="" style="width:12px;height:12px">Add Activity</button></div>
+ ${lk?`<div class="banner warn">${FLAG_MSG}</div>`:''}
+ ${as.length?`<div class="tbox"><table class="dt"><thead><tr><th>Activity</th><th>Priority</th><th>Status</th><th>% Complete</th><th>Reminder</th><th>Due</th></tr></thead><tbody>${as.map(actRow).join('')}</tbody></table></div>`
+ :`<div class="empty sm"><img class="ill" src="assets/i26.svg" alt=""><div class="cap">No activities added yet</div></div>`}`;}
+function inclToggle(k,on){return `<label class="tgl" ${nw()}><input type="checkbox" data-act="incl" data-k="${k}" ${on?'checked':''}><i></i>Include child WBS</label>`}
+function tabTx(w,d){const ids=d.incl.tx?selfDesc(w.id):[w.id];const T={invoices:['Invoice','Invoices'],estimates:['Estimate','Estimates'],bills:['Bill','Bills']};
+ const docs=DOCS.filter(x=>x.type===T[d.txTab][0]&&x.lines.some(l=>ids.includes(l.wbs)));
+ const tabs=`<div class="seg">${Object.entries(T).map(([k,v])=>`<a data-act="tx-tab" data-v="${k}" class="${d.txTab===k?'on':''}">${v[1]}</a>`).join('')}</div>`;
+ let hdr,row;
+ if(d.txTab==='invoices'){hdr='<th>Invoice #</th><th>Customer</th><th>Date</th><th>Due Date</th><th class="r">Total</th><th class="r">Balance</th><th>Status</th>';row=x=>`<td>${x.no}</td><td>${esc(x.party)}</td><td>${fmtD(x.date)}</td><td>${fmtD(x.due)}</td><td class="r">${inr(dTotal(x))}</td><td class="r">${inr(dBal(x))}</td><td>${badge(x.status)}</td>`}
+ else if(d.txTab==='estimates'){hdr='<th>Estimate #</th><th>Customer</th><th>Date</th><th>Expiry Date</th><th class="r">Total</th><th>Status</th>';row=x=>`<td>${x.no}</td><td>${esc(x.party)}</td><td>${fmtD(x.date)}</td><td>${fmtD(x.due)}</td><td class="r">${inr(dTotal(x))}</td><td>${badge(x.status)}</td>`}
+ else{hdr='<th>Vendor</th><th>Bill #</th><th>Date</th><th>Due Date</th><th class="r">Total</th><th class="r">Balance</th><th>Status</th>';row=x=>`<td>${esc(x.party)}</td><td>${x.no}</td><td>${fmtD(x.date)}</td><td>${fmtD(x.due)}</td><td class="r">${inr(dTotal(x))}</td><td class="r">${inr(dBal(x))}</td><td>${badge(x.status)}</td>`}
+ return `<div class="bar">${tabs}<span class="sp"></span>${inclToggle('tx',d.incl.tx)}</div>
+ ${docs.length?`<div class="tbox"><table class="dt"><thead><tr>${hdr}</tr></thead><tbody>${docs.map(x=>`<tr>${row(x)}</tr>`).join('')}</tbody></table></div>`:emptyBlock('No '+T[d.txTab][1].toLowerCase()+' recorded against this WBS'+(d.incl.tx?' or its child WBS.':'.'))}`;}
+function tabTime(w,d){const ids=d.incl.time?selfDesc(w.id):[w.id];const ts=timeOf(ids).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<div class="bar"><div class="card" style="min-width:190px" ${nw()}><div class="k">Logged time</div><div class="v">${hm(timeSum(ts))} <span style="font-size:13px;font-weight:400;color:#6c718a">h</span></div><div class="s">${ts.length} entries</div></div><span class="sp"></span>${inclToggle('time',d.incl.time)}</div>
+ ${ts.length?`<div class="tbox" ${nw()}><table class="dt"><thead><tr>${d.incl.time?'<th>WBS</th>':''}<th>Activity</th><th>User</th><th>Date</th><th class="r">Time</th><th>Billable</th><th>Notes</th></tr></thead><tbody>
+ ${ts.map(t=>`<tr>${d.incl.time?`<td>${esc(byId(t.wbs).name)}</td>`:''}<td>${esc(actById(t.act).name)}</td><td>${t.user}</td><td>${fmtD(t.date)}</td><td class="r">${hm(t.hrs)}</td><td>${t.bill?(t.billed?'Billable · Billed':'Billable · Unbilled'):'Non-billable'}</td><td>${esc(t.notes)}</td></tr>`).join('')}</tbody></table></div>`:emptyBlock('No time has been logged on this WBS'+(d.incl.time?' or its child WBS.':'.'))}`;}
+function tabFin(w,d){const ids=d.incl.fin?selfDesc(w.id):[w.id];const F=d.fin;const fr=parseD(F.from)||'',to=parseD(F.to)||'';const f=finCalc(ids,fr,to);
+ const m=f.margin==null?'—':f.margin+'%';
+ const bd=(label,idl)=>{const x=finCalc(idl,fr,to);return `<tr><td>${label}</td><td class="r">${inr(x.rev)}</td><td class="r">${inr(x.cost)}</td><td class="r">${inr(x.profit)}</td><td class="r">${x.margin==null?'—':x.margin+'%'}</td></tr>`};
+ const ch=kids(w.id);
+ const rows=f.rows.sort((a,b)=>b.d.date.localeCompare(a.d.date));
+ return `<div class="bar" ${nw()}><span style="font-size:13px">From</span><input class="inp" style="width:120px;height:30px" placeholder="dd/MM/yyyy" value="${esc(F.from)}" data-act="fin-date" data-k="from">
+  <span style="font-size:13px">To</span><input class="inp" style="width:120px;height:30px" placeholder="dd/MM/yyyy" value="${esc(F.to)}" data-act="fin-date" data-k="to"><span class="sp"></span>${inclToggle('fin',d.incl.fin)}</div>
+ ${(F.from&&!fr)||(F.to&&!to)?'<div class="err" style="margin:-6px 0 10px">Enter dates as dd/MM/yyyy.</div>':''}
+ <div class="sec" ${nw()}><div class="cards"><div class="card"><div class="k">Actual revenue</div><div class="v sm">${inr(f.rev)}</div></div><div class="card"><div class="k">Actual cost</div><div class="v sm">${inr(f.cost)}</div></div>
+  <div class="card"><div class="k">Profit</div><div class="v sm" style="color:${f.profit<0?'#c62828':'#1b6b3a'}">${inr(f.profit)}</div></div><div class="card"><div class="k">Profit margin</div><div class="v sm">${m}</div></div></div></div>
+ <div class="sec" ${nw()}><h4>WBS breakdown</h4>${d.incl.fin&&ch.length?`<div class="tbox"><table class="dt"><thead><tr><th>WBS</th><th class="r">Revenue</th><th class="r">Cost</th><th class="r">Profit</th><th class="r">Margin</th></tr></thead><tbody>
+  ${bd('<b>This WBS (direct)</b>',[w.id])}${ch.map(c=>bd(esc(c.name)+' <span style="color:#6c718a">'+c.code+'</span>',selfDesc(c.id))).join('')}</tbody></table></div>`:emptyBlock(ch.length?'Turn on <b>Include child WBS</b> to see revenue, cost and profit split by child WBS.':'This WBS has no child WBS.')}</div>
+ <div class="sec" ${nw()}><h4>Transactions (${rows.length})</h4>${rows.length?`<div class="tbox"><table class="dt"><thead><tr><th>Date</th><th>Type</th><th>Number</th><th>Party</th>${d.incl.fin?'<th>WBS</th>':''}<th class="r">Amount</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${fmtD(r.d.date)}</td><td>${r.d.type}</td><td>${r.d.no}</td><td>${esc(r.d.party)}</td>${d.incl.fin?`<td>${esc(byId(r.l.wbs).code)}</td>`:''}<td class="r" style="color:${r.isRev?'#1b6b3a':'#2d3145'}">${inr(r.amt)}</td></tr>`).join('')}</tbody></table></div>`:emptyBlock('No transactions in the selected range.')}</div>`;}
+
+/* ----- attachments + comments (shared by WBS and activity) ----- */
+function attPanel(key,lk){const as=ATT.filter(a=>a.key===key);
+ return `<div class="bar"><h4>Documents (${as.length})</h4><span class="sp"></span><span class="hint" style="margin:0">Max 10 MB per file</span>
+ <button class="btn primary" data-act="upload-click" data-key="${key}" ${lk?`disabled title="${FLAG_MSG}"`:''} ${nw()}><img src="assets/i24.svg" alt="" style="width:12px;height:12px">Upload</button></div>
+ ${as.length?`<div class="tbox" ${nw()}>${as.map(a=>`<div class="att"><div class="fi">${esc((a.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())}</div><div class="nm"><b>${esc(a.name)}</b><span>${fsize(a.size)} · ${esc(a.by)} · ${fmtDT(a.at)}</span></div>
+ <span class="lk" data-act="dl" data-id="${a.id}">Download</span><span class="lk red ${lk?'dis':''}" data-act="del-att" data-id="${a.id}">Delete</span></div>`).join('')}</div>`:emptyBlock('No documents uploaded yet')}`;}
+function chPanel(key,lk){const v=S.drawer.chView||'comments';const cs=CM.filter(c=>c.key===key).sort((a,b)=>b.at.localeCompare(a.at));const hs=HIST.filter(h=>h.key===key).sort((a,b)=>b.at.localeCompare(a.at));
+ return `<div class="bar" ${nw()}><div class="seg"><a data-act="ch-view" data-v="comments" class="${v==='comments'?'on':''}">Comments (${cs.length})</a><a data-act="ch-view" data-v="history" class="${v==='history'?'on':''}">History (${hs.length})</a></div></div>
+ ${v==='comments'?`<div ${nw()}><textarea class="inp" id="cm-in" placeholder="Add a comment…"></textarea><div style="margin:8px 0 6px"><button class="btn primary" data-act="add-cm" data-key="${key}">Add Comment</button></div>
+ ${cs.map(c=>`<div class="cm"><div class="av">${ini(c.author)}</div><div class="bd"><div class="hd"><b>${esc(c.author)}</b>${fmtDT(c.at)}${c.author===ME?` · <span class="del" data-act="del-cm" data-id="${c.id}">Delete</span>`:''}</div><div class="tx">${esc(c.text)}</div></div></div>`).join('')||emptyBlock('No comments yet')}</div>`
+ :`<div class="hist" ${nw()}>${hs.map(h=>`<div class="hi">${esc(h.text)}<small>${esc(h.by)} · ${fmtDT(h.at)}</small></div>`).join('')}</div>`}`;}
+
+/* ----- activity drawer ----- */
+function actDrawer(w,d){const a=actById(d.act);const lk=locked(w);const st=aStatus(a);
+ const head=`<div class="dh"><button class="back" data-act="back-act" aria-label="Back to activities"><img src="assets/i19.svg" alt=""></button><div class="ttl"><h3>${esc(a.name)}</h3><div class="sub">${esc(w.code)} · ${esc(w.name)}</div></div>
+  <div class="btns"><button class="btn" data-act="edit-act" ${lk?`disabled title="${FLAG_MSG}"`:''}>Edit</button></div><span class="xred" data-act="close-drawer">${XRED}</span></div>`;
+ const T=[['details','Details'],['time','Time Entries'],['att','Attachments'],['ch','Comments & History']];
+ const tabs=`<div class="dr-tabs">${T.map(t=>`<a data-act="atab" data-v="${t[0]}" class="${d.atab===t[0]?'on':''}">${t[1]}</a>`).join('')}</div>`;
+ let body='';
+ if(d.atab==='details'){const ts=TIME.filter(t=>t.act===a.id);const tot=timeSum(ts),bl=timeSum(ts.filter(t=>t.bill)),bd=timeSum(ts.filter(t=>t.billed));const last=mx(ts.map(t=>t.date));
+  const preds=a.preds.map(id=>actById(id).name);
+  body=`${lk?`<div class="banner warn">${FLAG_MSG}</div>`:''}
+  <div class="bar" ${nw()}><span style="font-size:13px;color:#6c718a">Mark as</span><div class="seg"><a data-act="mark" data-v="Open" class="${st==='Open'?'on':''} ${lk?'dis':''}">Open</a><a data-act="mark" data-v="Ongoing" class="${st==='Ongoing'?'on':''} ${lk?'dis':''}">Ongoing</a><a data-act="mark" data-v="Completed" class="${st==='Completed'?'on':''} ${lk?'dis':''}">Completed</a></div></div>
+  <div class="sec" ${nw()}><h4>Progress</h4><div class="card"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div class="pg ${a.pct>=100?'g':''}" style="margin:0"><i style="width:${a.pct}%"></i></div></div><b style="font-size:18px">${a.pct}%</b></div>
+   <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><span style="font-size:13px">Update % complete</span><input class="inp" id="pct-in" type="number" min="0" max="100" step="1" value="${a.pct}" style="width:80px;height:30px" ${lk?'disabled':''}><button class="btn sm primary" data-act="upd-pct" ${lk?'disabled':''}>Update</button><span class="err" id="pct-err" style="margin:0"></span></div></div></div>
+  <div class="sec"><h4>Details</h4><div class="kv">
+   <div ${nw()}><div class="k">Priority</div><div class="v">${pri(a.priority)}</div></div><div ${nw()}><div class="k">Status</div><div class="v">${badge(st)}</div></div>
+   <div><div class="k">Owner</div><div class="v">${esc(a.owner)}</div></div><div ${nw()}><div class="k">Reminder</div><div class="v ${a.rem?'':'dash'}">${remTxt(a.rem)}</div></div>
+   <div><div class="k">Planned start – end</div><div class="v">${fmtD(a.ps)} – ${fmtD(a.pe)}</div></div><div><div class="k">Actual start – end</div><div class="v ${a.as?'':'dash'}">${a.as?fmtD(a.as)+' – '+(a.ae?fmtD(a.ae):'in progress'):'Not started'}</div></div>
+   <div><div class="k">Planned duration</div><div class="v">${a.hrs} h</div></div><div ${nw('RULE')}><div class="k">Predecessors</div><div class="v ${preds.length?'':'dash'}">${preds.length?esc(preds.join(', ')):'—'}</div></div>
+   <div style="grid-column:1/-1"><div class="k">Description</div><div class="v ${a.desc?'':'dash'}">${a.desc?esc(a.desc):'—'}</div></div></div></div>
+  <div class="sec" ${nw()}><h4>Time summary</h4><div class="cards c7"><div class="card"><div class="k">Total</div><div class="v sm">${hm(tot)} h</div></div><div class="card"><div class="k">Billable</div><div class="v sm">${hm(bl)} h</div></div><div class="card"><div class="k">Non-billable</div><div class="v sm">${hm(tot-bl)} h</div></div><div class="card"><div class="k">Billed</div><div class="v sm">${hm(bd)} h</div></div>
+   <div class="card"><div class="k">Unbilled</div><div class="v sm">${hm(bl-bd)} h</div></div><div class="card"><div class="k">Entries</div><div class="v sm">${ts.length}</div></div><div class="card"><div class="k">Last logged</div><div class="v sm">${last?fmtD(last):'—'}</div></div></div></div>`;}
+ else if(d.atab==='time'){const ts=TIME.filter(t=>t.act===a.id).sort((x,y)=>y.date.localeCompare(x.date));const tot=timeSum(ts);const over=tot>a.hrs;
+  body=`<div class="bar"><h4>Time entries</h4><span class="sp"></span><button class="btn primary" data-act="log-time" data-w="${w.id}" data-a="${a.id}"><img src="assets/i24.svg" alt="" style="width:12px;height:12px">Log Time</button></div>
+  <div class="card" style="margin-bottom:16px" ${nw()}><div class="k">Logged vs planned duration</div><div class="pgrow" style="margin-top:6px"><div class="pg ${over?'':''}"><i style="width:${Math.min(100,a.hrs?tot/a.hrs*100:0)}%;${over?'background:#e53935':''}"></i></div><span><b>${hm(tot)} h</b> of ${a.hrs} h planned${over?' <span style="color:#c62828">(over by '+hm(tot-a.hrs)+' h)</span>':''}</span></div></div>
+  ${ts.length?`<div class="tbox"><table class="dt"><thead><tr><th>User</th><th>Date</th><th class="r">Time</th><th>Billable</th><th>Notes</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${t.user}</td><td>${fmtD(t.date)}</td><td class="r">${hm(t.hrs)}</td><td>${t.bill?(t.billed?'Billable · Billed':'Billable · Unbilled'):'Non-billable'}</td><td>${esc(t.notes)}</td></tr>`).join('')}</tbody></table></div>`:emptyBlock('No time logged on this activity yet')}`;}
+ else if(d.atab==='att')body=(lk?`<div class="banner warn">${FLAG_MSG}</div>`:'')+attPanel('act:'+a.id,lk);
+ else body=(lk?`<div class="banner warn">${FLAG_MSG}</div>`:'')+chPanel('act:'+a.id,lk);
+ return `<div class="drawer">${head}${tabs}<div class="db" data-sc="drawer">${body}</div></div>`;}
+
+/* ----- timesheet ----- */
+function tsHtml(inProject){const ts=TIME.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ return `<div class="toolbar"><h2 style="cursor:default">${inProject?'Project Timesheet':'Timesheet'}</h2><div class="right"><a class="new" data-act="log-time"><img src="assets/i24.svg" alt="" style="width:14px;height:14px">Log Time</a></div></div>
+ <div class="scroll" data-sc="scroll"><table class="dt"><thead><tr><th>Date</th><th>User</th><th>Project</th><th ${nw()}>WBS Name</th><th ${nw()}>WBS Activity Name</th><th>Billable</th><th class="r">Time</th><th>Notes</th></tr></thead><tbody>
+ ${ts.map(t=>{const w=t.wbs&&byId(t.wbs),a=t.act&&actById(t.act);return `<tr><td>${fmtD(t.date)}</td><td>${t.user}</td><td>${PROJECT.name}</td><td>${w?esc(w.name):'<span style="color:#9aa0b8">—</span>'}</td><td>${a?esc(a.name):'<span style="color:#9aa0b8">—</span>'}</td><td>${t.bill?(t.billed?'Billable · Billed':'Billable · Unbilled'):'Non-billable'}</td><td class="r">${hm(t.hrs)}</td><td>${esc(t.notes)}</td></tr>`}).join('')}</tbody>
+ <tfoot><tr><td colspan="6">Total (${ts.length} entries)</td><td class="r">${hm(timeSum(ts))}</td><td></td></tr></tfoot></table></div>`;}
+
+/* ----- sales / purchases lists with WBS filter ----- */
+function docsPane(kind){const types=kind==='sales'?['Invoice','Estimate','Sales Order','Credit Note']:['Bill','Purchase Order','Vendor Credit'];
+ const cur=kind==='sales'?S.salesType:S.purType;const docs=DOCS.filter(d=>d.type===cur&&(S.docWbs==='all'||d.lines.some(l=>l.wbs===+S.docWbs)));
+ const party=kind==='sales'?'Customer':'Vendor';
+ return `<div class="toolbar"><h2 style="cursor:default">All ${cur}s</h2><div class="right"><span style="font-size:13px;color:#6c718a">Document</span>
+  <select class="sel" data-act="doc-type" data-k="${kind}">${types.map(t=>`<option ${t===cur?'selected':''}>${t}</option>`).join('')}</select>
+  <span style="font-size:13px;color:#6c718a">WBS</span><select class="sel" data-act="doc-wbs" ${nw()} style="min-width:220px"><option value="all">All WBS</option>${WBS.map(w=>`<option value="${w.id}" ${S.docWbs==w.id?'selected':''}>${esc(w.code)} · ${esc(w.name)}</option>`).join('')}</select></div></div>
+ <div class="scroll" data-sc="scroll"><table class="dt"><thead><tr><th>Number</th><th>${party}</th><th>Date</th><th>${cur==='Estimate'?'Expiry':'Due'}</th><th>WBS (line items)</th><th class="r">Total</th>${HASBAL.includes(cur)?'<th class="r">Balance</th>':''}<th>Status</th></tr></thead><tbody>
+ ${docs.map(d=>`<tr><td>${d.no}</td><td>${esc(d.party)}</td><td>${fmtD(d.date)}</td><td>${fmtD(d.due)}</td><td>${[...new Set(d.lines.map(l=>byId(l.wbs).code))].join(', ')}</td><td class="r">${inr(dTotal(d))}</td>${HASBAL.includes(cur)?`<td class="r">${inr(dBal(d))}</td>`:''}<td>${badge(d.status)}</td></tr>`).join('')}</tbody></table>${docs.length?'':emptyBlock('No '+cur.toLowerCase()+'s found for this WBS.',false)}</div>`;}
+
+/* ----- settings ----- */
+function settingsHtml(){return `<div class="title-row" style="height:56px"><button class="back" data-act="back-settings" aria-label="Back"><img src="assets/i19.svg" alt=""></button><h1 style="font-size:20px">Settings</h1></div>
+ <div class="set" style="border-top:1px solid var(--border)"><aside><h5>General</h5><a>Organization Profile</a><a class="on">Preferences</a><a>Users &amp; Roles</a><h5 style="margin-top:12px">Modules</h5><a>Projects</a><a>Time Tracking</a></aside>
+ <section><h2>General Preferences</h2><div class="lead">Organization-level preferences for DVCorp India.</div>
+ ${S.ruleMsg?`<div class="banner err" style="max-width:820px"><div>${S.ruleMsg}</div></div>`:''}
+ <div class="prow" ${nw()}><div><h4>WBS coding rule</h4><p>When on, every Work Breakdown Structure code must start with its parent WBS code (or the project code for a top-level WBS), followed by <code>-</code>, <code>.</code> or <code>/</code> and one more part.<br>Example: <code>EST-01</code> → <code>EST-01.1</code> → <code>EST-01.1.2</code></p>
+  <p style="color:#6c718a">It cannot be turned on while existing WBS codes break the rule.</p></div>
+  <label class="tgl"><input type="checkbox" data-act="toggle-rule" ${S.settings.codingRule?'checked':''}><i></i>${S.settings.codingRule?'On':'Off'}</label></div></section></div>`;}
+
+/* ---------- modals ---------- */
+const mroot=()=>$('#modal');
+function openModal(html,cls=''){mroot().innerHTML=`<div class="ov"><div class="modal ${cls}">${html}</div></div>`;}
+function closeModal(){mroot().innerHTML=''}
+const mhead=t=>`<div class="mh"><span>${t}</span><button class="mclose" data-act="modal-close" aria-label="Close">${XRED}</button></div>`;
+const opts=(arr,sel,blank)=>(blank!=null?`<option value="">${blank}</option>`:'')+arr.map(x=>{const v=typeof x==='object'?x.v:x,l=typeof x==='object'?x.l:x;return `<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(l)}</option>`}).join('');
+const fr=(label,ctrl,id,o={})=>`<div class="fr ${o.w?'w':''}"><label class="${o.req?'req':''}" for="${id}">${label}${o.req?'*':''}</label><div>${ctrl}${o.hint?`<div class="hint">${o.hint}</div>`:''}<div class="err" data-for="${id}"></div></div></div>`;
+const val=id=>{const e=$('#'+id);return e?(e.type==='checkbox'?e.checked:e.value):''};
+function showErrs(o){$$('.err[data-for]').forEach(e=>e.textContent='');let first=null;for(const k in o){const e=$(`.err[data-for="${k}"]`);if(e){e.textContent=o[k];first=first||k}}if(first){const el=$('#'+first);if(el&&el.focus)el.focus()}return !first}
+function confirmBox({title,msg,ok,danger,fn}){window._cfn=fn;openModal(`${mhead(title)}<div class="confirm"><p>${msg}</p></div><div class="mf"><button class="btn ${danger?'danger':'primary'}" data-act="confirm-ok">${ok}</button><button class="btn" data-act="modal-close">Cancel</button></div>`,'sm')}
+
+/* WBS create / edit */
+function openWbsModal(id){const w=id?byId(id):null;const pid=w?w.parent:null;
+ const parents=WBS.filter(x=>!locked(x)&&(!w||(x.id!==w.id&&!desc(w.id).includes(x.id)))).map(x=>({v:x.id,l:x.code+' · '+x.name}));
+ const rule=S.settings.codingRule;const prefix=rule?codeBase(pid)+'-':'';
+ const html=`${mhead(w?'Edit Work Breakdown Structure':'Create Work Breakdown Structure')}<div class="mb" id="wbs-form" data-id="${id||''}">
+ ${fr('Project',`<input class="inp" id="f-proj" value="${PROJECT.name} (${PROJECT.code})" readonly>`,'f-proj',{hint:'A WBS can only be created under a project.'})}
+ ${fr('Work Breakdown Structure',`<input class="inp" id="f-name" value="${esc(w?w.name:'')}">`,'f-name',{req:1})}
+ ${fr('Work Breakdown Structure Code',`<input class="inp" id="f-code" value="${esc(w?w.code:prefix)}">`,'f-code',{req:1,hint:`<span id="code-hint"></span>`})}
+ ${fr('Parent Work Breakdown Structure',`<select class="inp" id="f-parent" data-act="parent-chg">${opts(parents,pid,'')}</select>`,'f-parent')}
+ ${fr('Location',`<input class="inp" id="f-loc" placeholder="e.g. Tower A, Floors 4–32" value="${esc(w?w.location:'')}">`,'f-loc',{hint:'Where the work of this WBS is carried out. If left empty, it is taken from the parent WBS.'})}
+ ${fr('Profit Center',`<select class="inp" id="f-pc">${opts(PROFIT,w&&w.profit,'')}</select>`,'f-pc')}
+ ${fr('Cost Center',`<select class="inp" id="f-cc">${opts(COST,w&&w.cost,'')}</select>`,'f-cc')}
+ ${fr('Cost Code',`<select class="inp" id="f-cd">${opts(CODES,w&&w.costCode,'')}</select>`,'f-cd')}
+ ${fr('Valid From Date',`<input class="inp" id="f-from" placeholder="dd/MM/yyyy" value="${w?fmtD(w.from):''}">`,'f-from')}
+ ${fr('Valid To Date',`<input class="inp" id="f-to" placeholder="dd/MM/yyyy" value="${w?fmtD(w.to):''}">`,'f-to')}
+ </div><div class="mf"><button class="btn primary" data-act="save-wbs">Save</button><button class="btn" data-act="modal-close">Cancel</button></div>`;
+ openModal(html);codeHint();$('#f-name').focus();
+ const mf=$('.mb');mf.querySelectorAll('.fr').forEach(r=>{const l=r.querySelector('label').getAttribute('for');if(['f-loc'].includes(l))r.setAttribute('data-new','NEW');if(['f-proj','f-code'].includes(l))r.setAttribute('data-new','RULE')});}
+function codeHint(){const h=$('#code-hint');if(!h)return;const pid=val('f-parent')?+val('f-parent'):null;const b=codeBase(pid);
+ h.textContent=S.settings.codingRule?`Coding rule is on: start with "${b}" then -, . or / and one more part (e.g. ${b}-01). Must be unique, max 100 characters.`:'Must be unique within the project (max 100 characters). Extra spaces are removed.';}
+function saveWbs(){const id=+$('#wbs-form').dataset.id||null;const e={};
+ const name=val('f-name').replace(/\s+/g,' ').trim();if(!name)e['f-name']='Work Breakdown Structure name is required.';
+ const pid=val('f-parent')?+val('f-parent'):null;const cv=validateCode(val('f-code'),pid,id);if(cv.err)e['f-code']=cv.err;
+ const from=val('f-from').trim()?parseD(val('f-from')):'',to=val('f-to').trim()?parseD(val('f-to')):'';
+ if(from===null)e['f-from']='Enter the date as dd/MM/yyyy.';if(to===null)e['f-to']='Enter the date as dd/MM/yyyy.';
+ if(from&&to&&to<from)e['f-to']='Valid To Date cannot be before Valid From Date.';
+ if(id&&!canEdit(byId(id)))e['f-name']=EDIT_MSG;
+ if(!showErrs(e))return;
+ const data={name,code:cv.code,parent:pid,location:val('f-loc').trim(),profit:val('f-pc'),cost:val('f-cc'),costCode:val('f-cd'),from,to};
+ if(id){const w=byId(id);const L={name:'Name',code:'Code',location:'Location',profit:'Profit Center',cost:'Cost Center',costCode:'Cost Code',from:'Valid From',to:'Valid To'};const ch=[];
+  for(const k in L){if(w[k]!==data[k])ch.push(`${L[k]}: "${k==='from'||k==='to'?fmtD(w[k]):w[k]||'—'}" → "${k==='from'||k==='to'?fmtD(data[k]):data[k]||'—'}"`)}
+  if(w.parent!==pid)ch.push(`Parent: "${w.parent?byId(w.parent).name:'—'}" → "${pid?byId(pid).name:'—'}"`);
+  Object.assign(w,data);if(ch.length)log('wbs:'+id,'Edited – '+ch.join('; '));toast('Work Breakdown Structure updated');}
+ else{const nid=Math.max(...WBS.map(x=>x.id))+1;WBS.push({id:nid,status:'Created',prev:null,...data});HIST.push({key:'wbs:'+nid,at:nowISO(),by:ME,text:'WBS created with code '+data.code});toast('Work Breakdown Structure created');}
+ closeModal();render();}
+
+/* activity create / edit */
+function openActModal(wid,aid){const a=aid?actById(aid):null;const others=actsOf(wid).filter(x=>!a||x.id!==a.id);
+ const html=`${mhead(a?'Edit Activity':'Add Activity')}<div class="mb" id="act-form" data-w="${wid}" data-id="${aid||''}">
+ ${fr('Activity Name',`<input class="inp" id="a-name" value="${esc(a?a.name:'')}">`,'a-name',{req:1,w:1})}
+ ${fr('Description',`<textarea class="inp" id="a-desc" style="height:56px">${esc(a?a.desc:'')}</textarea>`,'a-desc',{w:1})}
+ ${fr('Owner',`<select class="inp" id="a-owner">${opts(USERS,a?a.owner:ME)}</select>`,'a-owner')}
+ ${fr('Priority',`<select class="inp" id="a-pri">${opts(['High','Medium','Low'],a?a.priority:'Medium')}</select>`,'a-pri')}
+ ${fr('Status',`<select class="inp" id="a-st" data-act="st-chg">${opts(['Open','Ongoing','Completed'],a?aStatus(a):'Open')}</select>`,'a-st')}
+ ${fr('Completion %',`<input class="inp" id="a-pct" type="number" min="0" max="100" step="1" value="${a?a.pct:0}" data-act="pct-chg">`,'a-pct',{hint:'0–100. Moving it updates the activity status (0 = Open, 1–99 = Ongoing, 100 = Completed).'})}
+ ${fr('Planned Start Date',`<input class="inp" id="a-ps" placeholder="dd/MM/yyyy" value="${a?fmtD(a.ps):''}">`,'a-ps')}
+ ${fr('Planned End Date',`<input class="inp" id="a-pe" placeholder="dd/MM/yyyy" value="${a?fmtD(a.pe):''}">`,'a-pe')}
+ ${fr('Planned Duration (hours)',`<input class="inp" id="a-hrs" type="number" min="0" step="0.5" value="${a?a.hrs:''}">`,'a-hrs')}
+ ${fr('Predecessors',others.length?`<div class="pred" id="a-pred">${others.map(o=>`<label><input type="checkbox" value="${o.id}" ${a&&a.preds.includes(o.id)?'checked':''}>${esc(o.name)}</label>`).join('')}</div>`:`<div class="hint" style="margin:8px 0 0">No other activities in this WBS yet.</div>`,'a-pred',{hint:'Only activities of the same WBS can be selected.'})}
+ ${fr('Reminder',`<div class="two"><input class="inp" id="a-rn" type="number" min="1" max="999" placeholder="Remind before" value="${a&&a.rem?a.rem.n:''}"><select class="inp" id="a-ru">${opts(['Days','Months','Years'],a&&a.rem?a.rem.unit:'Days')}</select></div>`,'a-rn',{hint:'Remind the owner this long before the activity is due. Leave blank for no reminder.'})}
+ </div><div class="mf"><button class="btn primary" data-act="save-act">Save</button><button class="btn" data-act="modal-close">Cancel</button></div>`;
+ openModal(html);const rows=$$('.mb .fr');rows.forEach(r=>{const l=r.querySelector('label').getAttribute('for');if(['a-pct','a-rn','a-pri','a-st'].includes(l))r.setAttribute('data-new','NEW');if(l==='a-pred')r.setAttribute('data-new','RULE')});$('#a-name').focus();}
+function saveAct(){const f=$('#act-form');const wid=+f.dataset.w,id=+f.dataset.id||null;const w=byId(wid);const e={};
+ if(locked(w)){toast(FLAG_MSG,1);return}
+ const name=val('a-name').replace(/\s+/g,' ').trim();if(!name)e['a-name']='Activity name is required.';
+ const pctS=val('a-pct');const pct=Number(pctS);if(pctS===''||!Number.isInteger(pct)||pct<0||pct>100)e['a-pct']='Enter a whole number between 0 and 100.';
+ const ps=parseD(val('a-ps')),pe=parseD(val('a-pe'));if(!ps)e['a-ps']='Enter the date as dd/MM/yyyy.';if(!pe)e['a-pe']='Enter the date as dd/MM/yyyy.';if(ps&&pe&&pe<ps)e['a-pe']='End date cannot be before the start date.';
+ const hrs=Number(val('a-hrs'));if(val('a-hrs')===''||!(hrs>=0))e['a-hrs']='Enter the planned duration in hours.';
+ let rem=null;const rn=val('a-rn').trim();if(rn!==''){const n=Number(rn);if(!Number.isInteger(n)||n<1||n>999)e['a-rn']='Enter a whole number between 1 and 999.';else rem={n,unit:val('a-ru')}}
+ const preds=$$('#a-pred input:checked').map(i=>+i.value);
+ if(preds.some(p=>{const x=actById(p);return !x||x.wbs!==wid||p===id}))e['a-pred']='An activity can only depend on activities of the same WBS.';
+ if(!showErrs(e))return;
+ if(id){const a=actById(id);const ch=[];
+  if(a.name!==name)ch.push('Name changed');if(a.priority!==val('a-pri'))ch.push(`Priority: ${a.priority} → ${val('a-pri')}`);if(a.pct!==pct)ch.push(`% complete: ${a.pct}% → ${pct}%`);
+  if(a.ps!==ps||a.pe!==pe)ch.push('Planned dates changed');if(a.hrs!==hrs)ch.push(`Planned duration: ${a.hrs} h → ${hrs} h`);if(a.owner!==val('a-owner'))ch.push(`Owner: ${a.owner} → ${val('a-owner')}`);
+  if(JSON.stringify(a.rem)!==JSON.stringify(rem))ch.push('Reminder: '+remTxt(a.rem)+' → '+remTxt(rem));if(JSON.stringify(a.preds)!==JSON.stringify(preds))ch.push('Predecessors changed');
+  Object.assign(a,{name,desc:val('a-desc').trim(),owner:val('a-owner'),priority:val('a-pri'),ps,pe,hrs,preds,rem});setPct(a,pct);
+  if(ch.length)log('act:'+id,'Edited – '+ch.join('; '));toast('Activity updated');}
+ else{const nid=Math.max(...ACTS.map(x=>x.id))+1;const a=A(nid,wid,name,val('a-owner'),val('a-pri'),0,ps,pe,hrs,preds,rem,val('a-desc').trim());ACTS.push(a);setPct(a,pct);HIST.push({key:'act:'+nid,at:nowISO(),by:ME,text:'Activity created'});log('wbs:'+wid,`Activity "${name}" added`);toast('Activity added');}
+ closeModal();render();}
+
+/* log time */
+function openLogTime(wid,aid){
+ const html=`${mhead('Log Time')}<div class="mb" id="time-form" data-d="">
+ ${fr('Project',`<input class="inp" id="t-proj" value="${PROJECT.name}" readonly>`,'t-proj')}
+ ${fr('Date',`<input class="inp" id="t-date" placeholder="dd/MM/yyyy" value="${fmtD(TODAY)}">`,'t-date',{req:1})}
+ ${fr('User',`<select class="inp" id="t-user">${opts(USERS,ME)}</select>`,'t-user',{req:1})}
+ ${fr('WBS',`<div class="combo" id="c-wbs" data-val=""><input class="inp" id="t-wbs" placeholder="Search WBS" autocomplete="off" data-act="combo-in" data-c="c-wbs"><div class="clist"></div></div>`,'t-wbs',{hint:'Optional. Pick a WBS to log the time against it.'})}
+ ${fr('WBS Activity',`<div class="combo" id="c-act" data-val=""><input class="inp" id="t-act" placeholder="Select a WBS first" autocomplete="off" disabled data-act="combo-in" data-c="c-act"><div class="clist"></div></div>`,'t-act',{hint:'Required when a WBS is selected. Lists the activities of that WBS.'})}
+ ${fr('Time (hh:mm)',`<input class="inp" id="t-hrs" placeholder="e.g. 2:30" value="">`,'t-hrs',{req:1})}
+ ${fr('Billable',`<label class="tgl" style="margin-top:6px"><input type="checkbox" id="t-bill" checked><i></i>Billable</label>`,'t-bill')}
+ ${fr('Notes',`<textarea class="inp" id="t-notes" placeholder="What was done?"></textarea>`,'t-notes')}
+ </div><div class="mf"><button class="btn primary" data-act="save-time">Save</button><button class="btn" data-act="modal-close">Cancel</button></div>`;
+ openModal(html);$$('.mb .fr').forEach(r=>{const l=r.querySelector('label').getAttribute('for');if(['t-wbs','t-act'].includes(l))r.setAttribute('data-new','NEW')});
+ if(wid){comboSet('c-wbs',wid);if(aid)comboSet('c-act',aid)}}
+function comboOpts(c){if(c==='c-wbs')return [{v:'',l:'— No WBS —',none:1},...WBS.map(w=>({v:w.id,l:w.code+' · '+w.name,tag:w.status}))];
+ const wid=+$('#c-wbs').dataset.val;return actsOf(wid).map(a=>({v:a.id,l:a.name,tag:aStatus(a)}))}
+function comboRender(c){const el=$('#'+c);const inp=el.querySelector('input');const q=inp.value.toLowerCase();const sel=el.dataset.val;const all=comboOpts(c);
+ const cur=all.find(o=>String(o.v)===String(sel));const showAll=cur&&cur.l.toLowerCase()===q;
+ const list=all.filter(o=>showAll||!q||o.l.toLowerCase().includes(q));
+ el.querySelector('.clist').innerHTML=list.length?list.map(o=>`<div class="copt" data-act="combo-pick" data-c="${c}" data-v="${o.v}"><span>${esc(o.l)}</span>${o.tag?`<small>${esc(o.tag)}</small>`:''}</div>`).join(''):`<div class="copt none">No matching ${c==='c-wbs'?'WBS':'activities'}</div>`;
+ el.classList.add('open');}
+function comboSet(c,v){const el=$('#'+c);const o=comboOpts(c).find(x=>String(x.v)===String(v));el.dataset.val=o&&!o.none?o.v:'';el.querySelector('input').value=o&&!o.none?o.l:'';el.classList.remove('open');
+ if(c==='c-wbs'){const ai=$('#c-act input');const has=!!el.dataset.val;ai.disabled=!has;ai.placeholder=has?'Search activity':'Select a WBS first';ai.value='';$('#c-act').dataset.val='';}
+ timeRuleCheck();}
+function timeRuleCheck(){const e={};const wv=$('#c-wbs').dataset.val,av=$('#c-act').dataset.val;
+ if(wv){const w=byId(wv);if(['Closed','Flagged for Deletion'].includes(w.status))e['t-wbs']=TIME_MSG;}
+ if(av&&aStatus(actById(av))==='Completed')e['t-act']=TIME_MSG;
+ $$('.err[data-for="t-wbs"],.err[data-for="t-act"]').forEach(x=>x.textContent='');for(const k in e)$(`.err[data-for="${k}"]`).textContent=e[k];return e}
+function saveTime(){const e={...timeRuleCheck()};const date=parseD(val('t-date'));if(!date)e['t-date']='Enter the date as dd/MM/yyyy.';
+ const m=/^(\d+):([0-5]\d)$/.exec(val('t-hrs').trim());let hrs=m?(+m[1]+ +m[2]/60):Number(val('t-hrs'));if(!(hrs>0)||hrs>24)e['t-hrs']='Enter a time between 0:01 and 24:00 (hh:mm).';
+ const wv=$('#c-wbs').dataset.val,av=$('#c-act').dataset.val;if(wv&&!av)e['t-act']='WBS Activity is required when time is logged against a WBS.';
+ if(!showErrs(e))return;
+ TIME.push({id:tid++,wbs:wv?+wv:null,act:av?+av:null,user:val('t-user'),date,hrs:Math.round(hrs*60)/60,bill:val('t-bill'),billed:false,notes:val('t-notes').trim()||'—'});
+ if(av)log('act:'+av,`${hm(hrs)} h logged by ${val('t-user')}`);if(wv)log('wbs:'+wv,`${hm(hrs)} h logged on "${actById(av).name}"`);
+ closeModal();toast('Time logged');render();}
+
+/* ---------- panel of changes ---------- */
+const CHG=[
+['WBS create / edit page','NEW','location','To capture the location where the work of the WBS will be carried out. If left empty, it is taken from the parent WBS.','create'],
+['WBS create / edit page','RULE','wbs_code','The WBS code must be unique within the project (max 100 characters; extra spaces are removed).','create'],
+['WBS create / edit page','RULE','wbs_code (coding rule)','When the org coding rule is on, the code must start with the parent WBS code (or the project code for a top-level WBS), followed by - . or / and one more part. Example: PRJ01-A, then PRJ01-A.1','create'],
+['WBS create / edit page','RULE','project','A WBS can only be created under a project.','create'],
+['WBS create / edit page','RULE','status','A Closed or Flagged for Deletion WBS cannot be edited.','detail:2:details'],
+['WBS list page','NEW','location (column)','To show where the work of each WBS is carried out.','list'],
+['WBS list page','CHANGED','status (field)','Status now follows a lifecycle: Created, Released, Technically Complete, Closed, Flagged for Deletion. Replaces Active / Inactive.','list'],
+['WBS list page','NEW','status filters','To filter WBS by each lifecycle status. "All" hides deletion-flagged WBS.','filters'],
+['WBS list page','NEW','is_coding_rule_enabled','Tells the UI whether the coding rule is on, so the code field can guide the user (pre-fills the parent code).','create'],
+['WBS list page','NEW','Bulk status actions','To release, technically complete, close, revoke or flag several WBS at once.','bulk'],
+['WBS details / overview','NEW','Status actions','Buttons to move a WBS through its lifecycle: Release, Technically Complete, Close, Revoke, Flag for Deletion.','detail:5:overview'],
+['WBS details / overview','NEW','location','To show where the work of the WBS is carried out.','detail:5:details'],
+['WBS details / overview','NEW','summary','Overview cards: number of activities (open, ongoing, completed), overall % complete, planned and actual dates, and the list of child WBS with their status.','detail:4:overview'],
+['WBS details / overview','NEW','documents','To show the files attached to the WBS.','detail:3:docs'],
+['WBS details / overview','RULE','delete','A WBS can be deleted only while Created or Released, with no activities and not used on any transaction.','detail:8:overview'],
+['WBS comments & history tab','NEW','comments (tab)','To view comments added on the WBS and the history of changes made to it.','detail:3:ch'],
+['WBS comments & history tab','NEW','Add / delete comment','To let users discuss and record notes on a WBS.','detail:3:ch'],
+['WBS attachments','NEW','Upload / download / delete attachment','To keep supporting files (drawings, documents) with the WBS.','detail:3:docs'],
+['WBS transactions tab','NEW','invoices (tab)','To see the invoices raised against this WBS.','detail:3:transactions'],
+['WBS transactions tab','NEW','estimates (tab)','To see the estimates created for this WBS.','detail:7:transactions:estimates'],
+['WBS transactions tab','NEW','bills (tab)','To see the vendor bills recorded against this WBS (vendor, bill number, date, due date, total, balance, status).','detail:3:transactions:bills'],
+['WBS transactions tab','NEW','include_child_wbs','Toggle to also include transactions of the child WBS.','detail:5:transactions'],
+['WBS time entries tab','NEW','time_entries (tab)','To see the time logged on the WBS activities: activity, user, date, time, billable / billed, notes.','detail:3:time'],
+['WBS time entries tab','NEW','logged_time','Total time logged on the WBS.','detail:3:time'],
+['WBS time entries tab','NEW','include_child_wbs','Toggle to also include time logged on the child WBS.','detail:5:time'],
+['WBS financials tab','NEW','wbs_financials (tab)','To show how the WBS is doing financially: actual revenue, actual cost, profit and profit margin %.','detail:3:financials'],
+['WBS financials tab','NEW','transactions','The transactions that make up the revenue and cost figures.','detail:3:financials'],
+['WBS financials tab','NEW','wbs_breakdown','Revenue, cost and profit split by child WBS.','detail:4:financials:incl'],
+['WBS financials tab','NEW','from_date / to_date / include_child_wbs','To view the figures for a date range, with or without child WBS.','detail:3:financials'],
+['WBS activity create / edit','NEW','completion_percentage','To record how much of the activity is done (0-100). Moving it updates the activity status, like To-Dos.','act-new'],
+['WBS activity create / edit','NEW','reminder (remind_before, remind_type)','To remind the owner before the activity is due (number of days, months or years).','act-new'],
+['WBS activity create / edit','RULE','predecessors','An activity can only depend on activities of the same WBS.','act-new'],
+['WBS activity list','NEW','priority, status, completion_percentage, reminder (columns)','To show the progress and priority of each activity in the list.','detail:10:activities'],
+['WBS activity details page','NEW','priority, status, completion_percentage, reminder','To show the current progress and reminder of the activity.','act:19'],
+['WBS activity details page','NEW','time_summary','Time logged on the activity: total, billable, non-billable, billed, unbilled, entries and last logged date.','act:19'],
+['WBS activity details page','NEW','Mark as Open / Ongoing / Completed','To change the activity status directly.','act:19'],
+['WBS activity details page','NEW','Update % complete','To update progress without opening the edit page.','act:19'],
+['WBS activity details page','NEW','comments & history (tab)','To view and add comments on the activity, and see the history of changes.','act:19:ch'],
+['WBS activity details page','NEW','Upload / download / delete attachment','To keep supporting files with the activity.','act:13:att'],
+['WBS activity details page','NEW','time entries (tab)','To see the time logged on this activity, with its planned duration for comparison.','act:19:time'],
+['WBS activity details page','RULE','flagged WBS','Activities of a WBS flagged for deletion cannot be changed.','act:26'],
+['Timesheet – log time form','NEW','wbs, wbs_activity','To log time against a WBS and the activity worked on.','logtime'],
+['Timesheet – log time form','RULE','wbs_activity','When a WBS is selected, the WBS activity is required.','logtime'],
+['Timesheet – log time form','RULE','wbs status','Time cannot be logged on a Closed or deletion-flagged WBS, or on a completed activity.','logtime:2'],
+['Timesheet – log time form','CHANGED','WBS activity search','Lists the activities to pick from in the timesheet.','logtime:3'],
+['Timesheet – list & details','NEW','wbs_name, wbs_activity_name (columns)','To show which WBS and activity each time entry was logged against.','timesheet'],
+['Settings › General preferences','NEW','WBS coding rule (on / off)','Org-level switch: when on, WBS codes must follow the parent / project code pattern. It cannot be turned on while existing codes break the rule.','settings'],
+['Invoices, Estimates, Sales Orders, Credit Notes, Bills, Purchase Orders, Vendor Credits lists','NEW','WBS filter','To filter transactions by the WBS tagged on their line items.','sales']];
+function renderPanel(){const p=$('#chgpanel');p.classList.toggle('open',S.panel);if(!S.panel)return;let last='',h='';
+ CHG.forEach((c,i)=>{if(c[0]!==last){h+=`<div class="grp">${esc(c[0])}</div>`;last=c[0]}
+  h+=`<div class="it" data-act="go" data-i="${i}"><span class="tg ${c[1]==='CHANGED'?'c':c[1]==='RULE'?'r':''}">${c[1]}</span><b>${esc(c[2])}</b><small>${esc(c[3])}</small></div>`;});
+ p.innerHTML=`<div class="ph"><b>What changed (${CHG.length})</b><label class="tgl"><input type="checkbox" data-act="hl-toggle" ${S.hl?'checked':''}><i></i>Highlight</label><span class="xred" data-act="panel">${XRED}</span></div><div class="pb">${h}</div>`;}
+function mkDrawer(id,tab){return {id,tab,act:null,atab:'details',chView:'comments',txTab:'invoices',incl:{tx:false,time:false,fin:false},fin:{from:'',to:''}}}
+function navTo(spec){const [k,a,b,c]=spec.split(':');closeModal();S.page='project';S.panel=false;
+ if(k==='settings'){S.page='settings';S.ruleMsg=null;render(1);return}
+ if(k==='timesheet'){S.page='timesheet';render(1);return}
+ S.dtab='wbs';S.drawer=null;S.sel=new Set();S.filter='all';
+ if(k==='sales'){S.dtab='sales';S.salesType='Invoice';S.docWbs='3';render(1);return}
+ if(k==='list'){render(1)}
+ else if(k==='filters'){render(1);$('.toolbar .menu-wrap')?.classList.add('open')}
+ else if(k==='create'){render(1);openWbsModal()}
+ else if(k==='bulk'){S.sel=new Set([4,5,9,12]);render(1);$('.toolbar .right .menu-wrap')?.classList.add('open')}
+ else if(k==='detail'){S.drawer=mkDrawer(+a,b);if(c==='estimates'||c==='bills')S.drawer.txTab=c;if(c==='incl'){S.drawer.incl.fin=true}render(1)}
+ else if(k==='act'){const ac=actById(a);S.drawer=mkDrawer(ac.wbs,'activities');S.drawer.act=ac.id;S.drawer.atab=b||'details';render(1)}
+ else if(k==='act-new'){S.drawer=mkDrawer(10,'activities');render(1);openActModal(10)}
+ else if(k==='logtime'){S.dtab='timesheet';render(1);openLogTime();
+  if(a==='2'){comboSet('c-wbs',2)}if(a==='3'){comboSet('c-wbs',6);$('#c-act input').focus();comboRender('c-act')}}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');
+ $$('.menu-wrap.open').forEach(m=>{if(!t||!m.contains(t)||t.dataset.act!=='menu'&&!m.contains(t))m.classList.remove('open')});
+ if(!e.target.closest('.combo'))$$('.combo.open').forEach(c=>c.classList.remove('open'));
+ if(!t)return;const a=t.dataset.act;const H=HND[a];if(H)H(t,e);});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+ if(a==='combo-in'){const c=t.dataset.c;$('#'+c).dataset.val='';if(c==='c-wbs'){$('#c-act').dataset.val='';$('#c-act input').value='';$('#c-act input').disabled=true}comboRender(c);timeRuleCheck()}
+ if(a==='pct-chg'){const p=Number(t.value);if(Number.isInteger(p)&&p>=0&&p<=100)$('#a-st').value=p>=100?'Completed':p>0?'Ongoing':'Open'}
+ if(a==='st-chg'){}
+});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+ if(a==='st-chg'){const v=t.value;const p=$('#a-pct');const n=Number(p.value);if(v==='Open')p.value=0;else if(v==='Completed')p.value=100;else if(!(n>0&&n<100))p.value=50}
+ if(a==='parent-chg'){const c=$('#f-code');if(S.settings.codingRule&&!$('#wbs-form').dataset.id){const old=/^EST.*?[-./]$/.test(c.value)||c.value===''||c.value.trim()===PROJECT.code||WBS.some(w=>c.value===w.code+'-');if(old)c.value=codeBase(t.value?+t.value:null)+'-'}codeHint()}
+ if(a==='doc-wbs'){S.docWbs=t.value;render(1)}
+ if(a==='doc-type'){if(t.dataset.k==='sales')S.salesType=t.value;else S.purType=t.value;S.docWbs='all';render(1)}
+ if(a==='fin-date'){S.drawer.fin[t.dataset.k]=t.value;const pos=t.dataset.k;render();const el=$(`[data-act="fin-date"][data-k="${pos}"]`);if(el)el.focus()}
+ if(a==='upload'){const f=t.files[0];if(!f)return;const key=t.dataset.key;t.value='';if(f.size>10485760){toast('File is larger than 10 MB.',1);return}
+  addAtt(key,f.name,f.size,ME,nowISO(),f);log(key,`Attachment "${f.name}" uploaded`);toast('File uploaded');render();}
+});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.copt')&&!e.target.closest('.none'))e.preventDefault()});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.act==='combo-in'&&!t.disabled)comboRender(t.dataset.c)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(mroot().innerHTML)closeModal();else if(S.drawer){S.drawer=null;render()}}
+ if(e.key==='Enter'&&e.target.id==='pct-in')HND['upd-pct']();});
+
+const HND={
+ 'menu':(t,e)=>{e.stopPropagation();const m=t.closest('.menu-wrap');const o=m.classList.contains('open');$$('.menu-wrap.open').forEach(x=>x.classList.remove('open'));if(!o)m.classList.add('open')},
+ 'top':t=>{S.page=t.dataset.v;S.drawer=null;render(1)},
+ 'dtab':t=>{S.dtab=t.dataset.v;S.drawer=null;S.sel=new Set();S.docWbs='all';render(1)},
+ 'filter':t=>{S.filter=t.dataset.v;S.sel=new Set();render(1)},
+ 'sort':()=>{S.sort=S.sort==='asc'?'desc':'asc';render()},
+ 'toggle':(t,e)=>{e.stopPropagation();const id=+t.dataset.id;S.collapsed.has(id)?S.collapsed.delete(id):S.collapsed.add(id);render()},
+ 'expand':t=>{S.collapsed=t.dataset.v==='1'?new Set():new Set(WBS.filter(w=>kids(w.id).length).map(w=>w.id));render()},
+ 'chk':(t,e)=>{e.stopPropagation();const id=+t.dataset.id;t.checked?S.sel.add(id):S.sel.delete(id);render()},
+ 'chk-all':t=>{const ids=visibleRows().map(r=>r.w.id);S.sel=t.checked?new Set(ids):new Set();render()},
+ 'clear-sel':()=>{S.sel=new Set();render()},
+ 'open-wbs':t=>{const id=+t.dataset.id;S.drawer=mkDrawer(id,S.drawer&&S.drawer.id===id?S.drawer.tab:'overview');render(1)},
+ 'close-drawer':()=>{S.drawer=null;render()},
+ 'dr-tab':t=>{S.drawer.tab=t.dataset.v;render(1)},
+ 'new-wbs':()=>openWbsModal(),
+ 'edit-wbs':()=>{const w=byId(S.drawer.id);if(!canEdit(w)){toast(EDIT_MSG,1);return}openWbsModal(w.id)},
+ 'save-wbs':saveWbs,
+ 'modal-close':closeModal,
+ 'confirm-ok':()=>{const f=window._cfn;closeModal();f&&f()},
+ 'wbs-action':t=>{const k=t.dataset.k;const w=byId(S.drawer.id);const A=ACTIONS[k];
+  const go=()=>{runAction([w.id],k);toast(`${w.name}: ${byId(w.id).status}`);render()};
+  if(k==='flag')confirmBox({title:'Flag for Deletion',msg:`Flag <b>${esc(w.name)}</b> for deletion? It will be hidden from "All WBS", cannot be edited and its activities will be locked. You can revoke this later.`,ok:'Flag for Deletion',danger:1,fn:go});else go();},
+ 'bulk':t=>{const k=t.dataset.k;const ids=[...S.sel];const A=ACTIONS[k];const ok=ids.filter(id=>A.from.includes(byId(id).status));if(!ok.length){toast(`None of the selected WBS can be ${A.label.toLowerCase()}d.`,1);return}
+  const go=()=>{const r=runAction(ids,k);S.sel=new Set();toast(`${A.label}: ${r.done} updated${r.skip?`, ${r.skip} skipped (not eligible)`:''}`);render()};
+  if(k==='flag')confirmBox({title:'Flag for Deletion',msg:`Flag ${ok.length} WBS for deletion?`,ok:'Flag for Deletion',danger:1,fn:go});else go();},
+ 'del-wbs':()=>{const w=byId(S.drawer.id);const r=deleteBlock(w);if(r){toast(r,1);return}
+  confirmBox({title:'Delete WBS',msg:`Delete <b>${esc(w.name)}</b> (${esc(w.code)})? This cannot be undone.`,ok:'Delete',danger:1,fn:()=>{WBS.splice(WBS.indexOf(w),1);S.drawer=null;S.sel.delete(w.id);toast('Work Breakdown Structure deleted');render()}})},
+ 'add-act':()=>{const w=byId(S.drawer.id);if(locked(w)){toast(FLAG_MSG,1);return}openActModal(w.id)},
+ 'edit-act':()=>{const a=actById(S.drawer.act);if(locked(byId(a.wbs))){toast(FLAG_MSG,1);return}openActModal(a.wbs,a.id)},
+ 'save-act':saveAct,
+ 'open-act':t=>{S.drawer.act=+t.dataset.id;S.drawer.atab='details';S.drawer.chView='comments';render(1)},
+ 'back-act':()=>{S.drawer.act=null;render(1)},
+ 'atab':t=>{S.drawer.atab=t.dataset.v;render(1)},
+ 'mark':t=>{const a=actById(S.drawer.act);const w=byId(a.wbs);if(locked(w)){toast(FLAG_MSG,1);return}const v=t.dataset.v,cur=aStatus(a);if(v===cur)return;
+  const p=v==='Open'?0:v==='Completed'?100:(cur==='Open'?10:90);const old=a.pct;setPct(a,p);log('act:'+a.id,`Marked as ${v} (${old}% → ${p}%)`);toast(`Marked as ${v}`);render()},
+ 'upd-pct':()=>{const a=actById(S.drawer.act);if(locked(byId(a.wbs))){toast(FLAG_MSG,1);return}const v=$('#pct-in').value;const p=Number(v);
+  if(v===''||!Number.isInteger(p)||p<0||p>100){$('#pct-err').textContent='Enter a whole number from 0 to 100.';return}
+  if(p===a.pct){toast('Progress is already '+p+'%');return}const old=a.pct;setPct(a,p);log('act:'+a.id,`Progress updated from ${old}% to ${p}%`);toast('Progress updated');render()},
+ 'tx-tab':t=>{S.drawer.txTab=t.dataset.v;render()},
+ 'incl':t=>{S.drawer.incl[t.dataset.k]=t.checked;render()},
+ 'ch-view':t=>{S.drawer.chView=t.dataset.v;render()},
+ 'add-cm':t=>{const v=$('#cm-in').value.trim();if(!v){toast('Write a comment first.',1);return}addCM(t.dataset.key,ME,nowISO(),v);log(t.dataset.key,'Comment added');toast('Comment added');render()},
+ 'del-cm':t=>confirmBox({title:'Delete comment',msg:'Delete this comment?',ok:'Delete',danger:1,fn:()=>{const i=CM.findIndex(c=>c.id===+t.dataset.id);const c=CM[i];CM.splice(i,1);log(c.key,'Comment deleted');toast('Comment deleted');render()}}),
+ 'upload-click':t=>{const f=$('#filein');f.dataset.key=t.dataset.key;f.dataset.act='upload';f.click()},
+ 'dl':t=>{const a=ATT.find(x=>x.id===+t.dataset.id);const b=a.blob||new Blob(['Sample document: '+a.name+'\nThis is placeholder content for the prototype.'],{type:'text/plain'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download=a.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},
+ 'del-att':t=>{const a=ATT.find(x=>x.id===+t.dataset.id);confirmBox({title:'Delete attachment',msg:`Delete <b>${esc(a.name)}</b>?`,ok:'Delete',danger:1,fn:()=>{ATT.splice(ATT.indexOf(a),1);log(a.key,`Attachment "${a.name}" deleted`);toast('Attachment deleted');render()}})},
+ 'log-time':t=>{const w=t.dataset.w,a=t.dataset.a;openLogTime(w?+w:null,a?+a:null)},
+ 'save-time':saveTime,
+ 'combo-pick':t=>{comboSet(t.dataset.c,t.dataset.v)},
+ 'settings':()=>{S.page='settings';S.ruleMsg=null;S.drawer=null;render(1)},
+ 'back-settings':()=>{S.page='project';render(1)},
+ 'toggle-rule':(t,e)=>{if(t.checked){const v=ruleViolations();if(v.length){e.preventDefault();S.ruleMsg=`<b>The coding rule cannot be turned on.</b> ${v.length} existing WBS code${v.length>1?'s don\'t':' doesn\'t'} follow it: `+v.map(w=>`<b>${esc(w.code)}</b> (${esc(w.name)}, parent ${w.parent?esc(byId(w.parent).code):'project '+PROJECT.code})`).join(', ')+'. Edit these codes first, then try again.';render();return}
+   S.settings.codingRule=true;S.ruleMsg=null;toast('WBS coding rule turned on')}else{S.settings.codingRule=false;S.ruleMsg=null;toast('WBS coding rule turned off')}render()},
+ 'soon':()=>toast('This action is not part of the WBS changes.'),
+ 'panel':()=>{S.panel=!S.panel;renderPanel()},
+ 'hl-toggle':t=>{S.hl=t.checked;document.body.classList.toggle('hl',S.hl)},
+ 'go':t=>navTo(CHG[+t.dataset.i][4]),
+};
+render();
+if(location.hash.startsWith('#go='))navTo(decodeURIComponent(location.hash.slice(4)));
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#go='))navTo(decodeURIComponent(location.hash.slice(4)))});
+</script>
+</body>
+</html>
